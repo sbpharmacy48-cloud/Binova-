@@ -626,14 +626,14 @@ end $$;
 
 insert into public.investment_plans (slug, name, minimum_deposit, maximum_deposit, duration_days, daily_profit_percentage, estimated_return, return_label, risk_level, color, badge, display_order, icon, description)
 values
-  ('starter', 'Starter', 10, 100, 50, 0.05000, null, 'Configured by admin', 'low', '#C2CEDD', null, 1, 'circle-dollar-sign', 'A measured entry point for new investors.'),
-  ('explorer', 'Explorer', 101, 500, 50, 0.06000, null, 'Configured by admin', 'balanced', '#43D3BB', 'Recommended', 2, 'trending-up', 'A balanced plan for steady participation.'),
-  ('growth', 'Growth', 501, 1000, 50, 0.07000, null, 'Configured by admin', 'measured', '#6DA7FF', null, 3, 'bar-chart-3', 'A structured plan for growing allocations.'),
-  ('professional', 'Professional', 1001, 2000, 35, 0.08000, null, 'Configured by admin', 'considered', '#B08CFF', null, 4, 'wallet-cards', 'A focused plan for experienced investors.'),
-  ('advanced', 'Advanced', 2001, 3000, 35, 0.09000, null, 'Configured by admin', 'considered', '#7C9CFF', null, 5, 'layers-3', 'A broader allocation with a defined horizon.'),
-  ('premium', 'Premium', 3001, 4000, 35, 0.10000, null, 'Configured by admin', 'advanced', '#D5A6FF', null, 6, 'gem', 'A premium allocation for longer-term planning.'),
-  ('elite', 'Elite', 4001, 4500, 35, 0.11000, null, 'Configured by admin', 'advanced', '#F3BA2F', 'Featured', 7, 'sparkles', 'An elevated plan with enhanced account attention.'),
-  ('sovereign', 'Sovereign', 4501, 5000, 35, 0.12000, null, 'Configured by admin', 'advanced', '#F8D979', 'Top allocation', 8, 'crown', 'The highest allocation tier available on Binova.')
+  ('starter', 'Starter', 10, 100, 50, 0.50000, null, 'Configured by admin', 'low', '#C2CEDD', null, 1, 'circle-dollar-sign', 'A measured entry point for new investors.'),
+  ('explorer', 'Explorer', 101, 500, 50, 0.60000, null, 'Configured by admin', 'balanced', '#43D3BB', 'Recommended', 2, 'trending-up', 'A balanced plan for steady participation.'),
+  ('growth', 'Growth', 501, 1000, 50, 0.70000, null, 'Configured by admin', 'measured', '#6DA7FF', null, 3, 'bar-chart-3', 'A structured plan for growing allocations.'),
+  ('professional', 'Professional', 1001, 2000, 35, 0.80000, null, 'Configured by admin', 'considered', '#B08CFF', null, 4, 'wallet-cards', 'A focused plan for experienced investors.'),
+  ('advanced', 'Advanced', 2001, 3000, 35, 0.90000, null, 'Configured by admin', 'considered', '#7C9CFF', null, 5, 'layers-3', 'A broader allocation with a defined horizon.'),
+  ('premium', 'Premium', 3001, 4000, 35, 1.00000, null, 'Configured by admin', 'advanced', '#D5A6FF', null, 6, 'gem', 'A premium allocation for longer-term planning.'),
+  ('elite', 'Elite', 4001, 4500, 35, 1.10000, null, 'Configured by admin', 'advanced', '#F3BA2F', 'Featured', 7, 'sparkles', 'An elevated plan with enhanced account attention.'),
+  ('sovereign', 'Sovereign', 4501, 5000, 35, 1.20000, null, 'Configured by admin', 'advanced', '#F8D979', 'Top allocation', 8, 'crown', 'The highest allocation tier available on Binova.')
 on conflict (slug) do update set
   name = excluded.name,
   minimum_deposit = excluded.minimum_deposit,

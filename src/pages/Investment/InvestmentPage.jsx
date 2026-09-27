@@ -60,7 +60,7 @@ function InvestmentSheet({ plan, onClose }) {
   const [submitting, setSubmitting] = useState(false)
   const amountNumber = Number(amount) || 0
   const dailyProfit = amountNumber * (plan.daily / 100)
-  const totalProfit = dailyProfit * plan.duration
+  const totalProfit = Math.min(amountNumber, dailyProfit * plan.duration)
   const validAmount = amountNumber >= plan.min && amountNumber <= plan.max
 
   async function confirmInvestment() {
