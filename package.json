@@ -1,11 +1,13 @@
 {
-  "name": "binova",
+  "name": "veltrix",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "android:init": "npx --yes @bubblewrap/cli@1.28.1 init --manifest=https://veltrix-lite.vercel.app/manifest.webmanifest --directory=android-twa",
+    "android:build": "cd android-twa && npx --yes @bubblewrap/cli@1.28.1 build && node -e \"require('node:fs').mkdirSync('../public/downloads',{recursive:true});require('node:fs').copyFileSync('app-release-signed.apk','../public/downloads/veltrix.apk')\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },

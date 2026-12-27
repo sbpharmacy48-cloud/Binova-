@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.veltrix.app",
+      "sha256_cert_fingerprints": [
+        "54:55:76:F1:13:55:08:AD:1C:96:77:D9:CE:C4:40:DA:48:13:69:64:1C:EE:E7:A8:3D:F5:8B:92:A3:7D:62:84"
+      ]
+    }
+  }
+]

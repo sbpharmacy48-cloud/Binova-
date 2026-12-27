@@ -151,6 +151,19 @@
   font-size: 12px;
 }
 
+.dashboard-shell .welcome-app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.dashboard-shell .welcome-app-actions .pwa-install-trigger,
+.dashboard-shell .welcome-app-actions .apk-download-trigger {
+  width: fit-content;
+  min-height: 40px;
+}
+
 .glass-card,
 .stat-card,
 .market-list {

@@ -1,0 +1,133 @@
+.pwa-install-trigger,
+.apk-download-trigger {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  color: #082016;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0);
+  border: 1px solid rgba(226, 255, 240, 0.48);
+  border-radius: 14px;
+  box-shadow: 0 10px 27px rgba(46, 166, 118, 0.2), inset 0 1px rgba(255, 255, 255, 0.48);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.pwa-install-trigger:hover:not(:disabled),
+.apk-download-trigger:hover {
+  box-shadow: 0 14px 32px rgba(46, 166, 118, 0.28), inset 0 1px rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+.pwa-install-trigger:active:not(:disabled),
+.apk-download-trigger:active {
+  transform: scale(0.97);
+}
+
+.pwa-install-trigger:focus-visible,
+.apk-download-trigger:focus-visible,
+.pwa-install-dialog button:focus-visible {
+  outline: 3px solid rgba(167, 243, 208, 0.62);
+  outline-offset: 3px;
+}
+
+.pwa-install-trigger:disabled {
+  color: #245c46;
+  cursor: default;
+  opacity: 0.88;
+}
+
+.pwa-install-trigger svg,
+.apk-download-trigger svg {
+  flex: 0 0 auto;
+  color: #147253;
+}
+
+.pwa-install-dialog {
+  position: fixed;
+  width: min(100% - 32px, 390px);
+  max-height: min(620px, calc(100dvh - 32px));
+  overflow: auto;
+  padding: 29px 25px 24px;
+  color: #edf9f2;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(16, 185, 129, 0.2), transparent 46%),
+    linear-gradient(155deg, #0d382e, #061a14);
+  border: 1px solid rgba(167, 243, 208, 0.26);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.56);
+}
+
+.pwa-install-dialog::backdrop {
+  background: rgba(3, 15, 12, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.pwa-install-dialog__close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #c8e8d8;
+  background: rgba(215, 255, 232, 0.08);
+  border: 1px solid rgba(167, 243, 208, 0.15);
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.pwa-install-dialog__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 19px;
+  place-items: center;
+  color: #b7f2d2;
+  background: rgba(16, 185, 129, 0.17);
+  border: 1px solid rgba(167, 243, 208, 0.2);
+  border-radius: 15px;
+}
+
+.pwa-install-dialog h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+
+.pwa-install-dialog ol {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+  padding-left: 22px;
+  color: #c7e4d4;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pwa-install-dialog li::marker {
+  color: #a7f3d0;
+  font-weight: 800;
+}
+
+.pwa-install-dialog p {
+  margin: 0;
+  color: #9fc2b0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-trigger,
+  .apk-download-trigger {
+    transition: none;
+  }
+}

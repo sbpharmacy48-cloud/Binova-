@@ -1,4 +1,4 @@
--- BINOVA enterprise wallet system extensions.
+-- Veltrix enterprise wallet system extensions.
 -- All balance changes are performed by security-definer RPCs.
 
 alter table public.wallets add column if not exists total_invested numeric(28, 8) not null default 0 check (total_invested >= 0);

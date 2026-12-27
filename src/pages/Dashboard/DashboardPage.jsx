@@ -8,6 +8,8 @@ import { LiveMarketWidget } from '../../components/markets/LiveMarketWidget'
 import { MaturityCountdown } from '../../components/investments/MaturityCountdown'
 import { calculateMaturityProgress } from '../../utils/investment'
 import AppPageHeader from '../../components/common/AppPageHeader'
+import PwaInstallButton from '../../components/pwa/PwaInstallButton'
+import ApkDownloadButton from '../../components/pwa/ApkDownloadButton'
 import { getAdminAccess } from '../../services/admin/admin'
 import {
   ArrowDownToLine,
@@ -114,6 +116,10 @@ function DashboardPage() {
         <p className="overline">{todayLabel}</p>
         <h1>Good morning, <em>{data?.profile?.full_name || 'there'}</em></h1>
         <p className="subtle-copy">Your wealth is moving in the right direction.</p>
+        <div className="welcome-app-actions">
+          <ApkDownloadButton />
+          <PwaInstallButton />
+        </div>
       </section>
 
       <motion.section className="balance-card glass-card" data-tour="account-card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}>

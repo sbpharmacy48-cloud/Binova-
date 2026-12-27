@@ -10,9 +10,21 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       filename: 'app-sw.js',
-      includeAssets: ['favicon.svg'],
+      includeAssets: [
+        'favicon.svg',
+        'veltrix-mark.svg',
+        'manifest.webmanifest',
+        'apple-touch-icon.png',
+        'icons/veltrix-192.png',
+        'icons/veltrix-512.png',
+        'icons/veltrix-512-maskable.png',
+        'push-sw.js',
+      ],
       manifest: false,
-      workbox: { navigateFallback: '/index.html' },
+      workbox: {
+        navigateFallback: '/index.html',
+        importScripts: ['/push-sw.js'],
+      },
     }),
   ],
   resolve: {

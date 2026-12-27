@@ -1,4 +1,4 @@
--- BINOVA admin RBAC and management RPC boundary.
+-- Veltrix admin RBAC and management RPC boundary.
 -- Bootstrap the first admin by setting auth.users.app_metadata.role to admin or super_admin.
 
 do $$ begin

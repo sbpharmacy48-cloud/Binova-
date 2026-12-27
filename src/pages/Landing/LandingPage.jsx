@@ -25,6 +25,8 @@ import {
 } from 'lucide-react'
 import { fetchInvestmentPlans, fetchLandingStats } from '../../services/investment/plans'
 import { supabase } from '../../services/supabase/client'
+import PwaInstallButton from '../../components/pwa/PwaInstallButton'
+import ApkDownloadButton from '../../components/pwa/ApkDownloadButton'
 import {
   UNIFIED_INVESTMENT_DURATION_DAYS,
   calculateInvestmentReturns,
@@ -90,13 +92,8 @@ function SectionHeading({ eyebrow, title, copy }) {
 
 function HeroIllustration() {
   return (
-    <div className="hero-illustration" aria-label="Veltrix identity mark framed by ambient rings" role="img">
-      <div className="hero-orbit hero-orbit-one" />
-      <div className="hero-orbit hero-orbit-two" />
-      <div className="hero-orbit hero-orbit-three" />
-      <div className="hero-mark-glass"><BrandMark /></div>
-      <span className="hero-light hero-light-one" />
-      <span className="hero-light hero-light-two" />
+    <div className="hero-illustration">
+      <img src="/veltrix-brand-art.svg" alt="Veltrix smart investment platform with a portfolio chart" />
     </div>
   )
 }
@@ -247,7 +244,7 @@ export function LandingPage() {
           <motion.div className="splash-line" variants={reveal}><span className="pulse-dot" />The new standard for considered crypto</motion.div>
           <motion.h1 variants={reveal}>Build your <span>next move</span> with clarity.</motion.h1>
           <motion.p variants={reveal}>A premium investment experience for people who want their crypto journey to feel as intentional as their goals.</motion.p>
-          <motion.div className="hero-actions" variants={reveal}><Link to="/register" className="primary-action">Start investing <ArrowRight size={17} /></Link><a href="#plans" className="secondary-action">Explore plans</a></motion.div>
+          <motion.div className="hero-actions" variants={reveal}><Link to="/register" className="primary-action">Start investing <ArrowRight size={17} /></Link><ApkDownloadButton /><PwaInstallButton /><a href="#plans" className="secondary-action">Explore plans</a></motion.div>
           <motion.div className="trust-row" variants={reveal}><span><ShieldCheck size={15} /> Account protection</span><span><Globe2 size={15} /> Transparent plan terms</span></motion.div>
         </motion.div>
         <motion.div className="hero-art-wrap" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.25, ease: 'easeOut' }}><HeroIllustration /></motion.div>

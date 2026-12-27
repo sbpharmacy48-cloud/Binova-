@@ -1,4 +1,4 @@
--- Binova complete database schema for a brand-new Supabase project.
+-- Veltrix complete database schema for a brand-new Supabase project.
 -- Run this single file in the Supabase SQL Editor from top to bottom.
 -- Supabase Auth owns credentials. Public tables reference auth.users(id).
 -- Admin access is granted to users whose JWT app_metadata.role is "admin" or "super_admin".
@@ -358,9 +358,9 @@ declare
 begin
   base_name := lower(regexp_replace(coalesce(preferred_username, ''), '[^a-z0-9_]', '', 'g'));
   if length(base_name) < 3 then
-    base_name := lower(regexp_replace(split_part(coalesce(source_email, 'binova_user'), '@', 1), '[^a-z0-9_]', '', 'g'));
+    base_name := lower(regexp_replace(split_part(coalesce(source_email, 'veltrix_user'), '@', 1), '[^a-z0-9_]', '', 'g'));
   end if;
-  if length(base_name) < 3 then base_name := 'binova_user'; end if;
+  if length(base_name) < 3 then base_name := 'veltrix_user'; end if;
   base_name := left(base_name, 24);
   candidate := base_name;
   while exists (select 1 from public.profiles where username = candidate::citext) loop
@@ -468,7 +468,7 @@ begin
     perform public.create_wallet_for_user(new.id);
     insert into public.user_settings (user_id) values (new.id) on conflict (user_id) do nothing;
   exception when others then
-    raise warning 'Binova account bootstrap failed for %: %', new.id, sqlerrm;
+    raise warning 'Veltrix account bootstrap failed for %: %', new.id, sqlerrm;
   end;
 
   begin
@@ -479,24 +479,24 @@ begin
     where child.id = new.id
     on conflict (child_user_id) do nothing;
   exception when others then
-    raise warning 'Binova referral creation failed for %: %', new.id, sqlerrm;
+    raise warning 'Veltrix referral creation failed for %: %', new.id, sqlerrm;
   end;
 
   begin
     perform public.log_activity(new.id, 'register', 'Account created');
   exception when others then
-    raise warning 'Binova activity log failed for %: %', new.id, sqlerrm;
+    raise warning 'Veltrix activity log failed for %: %', new.id, sqlerrm;
   end;
 
   begin
-    perform public.create_notification(new.id, 'system', 'Welcome to Binova', 'Your Binova account is ready to configure.');
+    perform public.create_notification(new.id, 'system', 'Welcome to Veltrix', 'Your Veltrix account is ready to configure.');
   exception when others then
-    raise warning 'Binova notification failed for %: %', new.id, sqlerrm;
+    raise warning 'Veltrix notification failed for %: %', new.id, sqlerrm;
   end;
 
   return new;
 exception when others then
-  raise warning 'Binova signup trigger completed with warning for %: %', new.id, sqlerrm;
+  raise warning 'Veltrix signup trigger completed with warning for %: %', new.id, sqlerrm;
   return new;
 end;
 $$;
@@ -515,7 +515,7 @@ begin
         updated_at = now()
     where id = new.id;
   exception when others then
-    raise warning 'Binova profile sync failed for %: %', new.id, sqlerrm;
+    raise warning 'Veltrix profile sync failed for %: %', new.id, sqlerrm;
   end;
   return new;
 end;

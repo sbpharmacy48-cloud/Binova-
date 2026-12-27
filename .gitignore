@@ -36,8 +36,19 @@ Thumbs.db
 *.crt
 *.p12
 *.pfx
+*.jks
+*.keystore
 *.secret
 *.bak
+
+# Android build output
+android-twa/.gradle/
+android-twa/build/
+android-twa/app/build/
+android-twa/local.properties
+android-twa/*.apk
+android-twa/*.aab
+android-twa/*.idsig
 
 # Misc generated artifacts
 *.tsbuildinfo

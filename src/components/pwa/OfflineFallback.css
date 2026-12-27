@@ -1,0 +1,71 @@
+.pwa-offline {
+  display: grid;
+  min-height: 100svh;
+  justify-items: center;
+  align-content: center;
+  padding: 28px;
+  color: #edf9f2;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(16, 185, 129, 0.18), transparent 45%),
+    #061a14;
+  text-align: center;
+}
+
+.pwa-offline > img {
+  width: 66px;
+  height: 66px;
+  border-radius: 19px;
+}
+
+.pwa-offline__eyebrow {
+  margin: 12px 0 29px;
+  color: #b7e9d1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.pwa-offline__icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  border-radius: 18px;
+}
+
+.pwa-offline h1 {
+  margin: 17px 0 8px;
+  font-size: clamp(24px, 6vw, 32px);
+}
+
+.pwa-offline__message {
+  max-width: 390px;
+  margin: 0;
+  color: #b5cfc0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pwa-offline button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0 17px;
+  color: #06231b;
+  background: linear-gradient(145deg, #d1fae5, #a7f3d0);
+  border: 1px solid rgba(220, 255, 237, 0.48);
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pwa-offline button:focus-visible {
+  outline: 3px solid rgba(167, 243, 208, 0.62);
+  outline-offset: 3px;
+}

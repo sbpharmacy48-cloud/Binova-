@@ -1,13 +1,19 @@
 {
   "name": "Veltrix",
   "short_name": "Veltrix",
-  "description": "A considered crypto investment experience.",
+  "description": "Explore investment packages, track your portfolio and manage your account with Veltrix.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "theme_color": "#F3F7F4",
-  "background_color": "#F3F7F4",
+  "theme_color": "#0B493E",
+  "background_color": "#061A14",
   "icons": [
-    { "src": "/veltrix-mark.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
+    { "src": "/icons/veltrix-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/veltrix-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/veltrix-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["finance"]
 }

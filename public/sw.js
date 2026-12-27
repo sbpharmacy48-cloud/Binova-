@@ -1,12 +1,12 @@
 self.addEventListener('push', (event) => {
   const payload = (() => {
-    try { return event.data?.json() || {} } catch { return { title: 'BINOVA', body: event.data?.text() || '' } }
+    try { return event.data?.json() || {} } catch { return { title: 'Veltrix', body: event.data?.text() || '' } }
   })()
-  const title = payload.title || 'BINOVA'
+  const title = payload.title || 'Veltrix'
   const options = {
     body: payload.body || payload.message || '',
-    icon: '/binova-mark.svg',
-    badge: '/binova-mark.svg',
+    icon: '/veltrix-mark.svg',
+    badge: '/veltrix-mark.svg',
     data: { type: payload.type, url: payload.url || payload.action_url || '/notifications' },
     tag: payload.tag || 'binova-notification',
     renotify: true,

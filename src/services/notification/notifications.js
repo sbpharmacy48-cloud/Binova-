@@ -53,7 +53,7 @@ export function getPushPermission() {
 
 async function getRegistration() {
   if (!getPushSupport()) throw new Error('Web Push is not configured for this browser')
-  return navigator.serviceWorker.register('/sw.js')
+  return navigator.serviceWorker.register(import.meta.env.PROD ? '/app-sw.js' : '/sw.js')
 }
 
 async function saveSubscription(subscription) {

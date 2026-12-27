@@ -5,6 +5,13 @@ function requireClient() {
   return supabase
 }
 
+async function getAuthenticatedUser(client) {
+  const { data, error } = await client.auth.getUser()
+  if (error) throw error
+  if (!data.user) throw new Error('You must be signed in to save profile changes.')
+  return data.user
+}
+
 export async function fetchProfileData() {
   const client = requireClient()
   const [{ data: profile, error: profileError }, { data: settings, error: settingsError }, { data: user, error: userError }] = await Promise.all([
@@ -25,16 +32,17 @@ export async function fetchProfileTheme() {
 }
 
 export async function updateProfile(fields) {
-  const { data, error } = await requireClient().from('profiles').update(fields).select('id, full_name, username, email, phone, country, avatar_url, email_verified, account_status, created_at').single()
+  const client = requireClient()
+  const user = await getAuthenticatedUser(client)
+  const { data, error } = await client.from('profiles').update(fields).eq('id', user.id).select('id, full_name, username, email, phone, country, avatar_url, email_verified, account_status, created_at').single()
   if (error) throw error
   return data
 }
 
 export async function updateProfileSettings(fields) {
   const client = requireClient()
-  const { data: userData, error: userError } = await client.auth.getUser()
-  if (userError) throw userError
-  const { data, error } = await client.from('user_settings').upsert({ user_id: userData.user.id, ...fields }, { onConflict: 'user_id' }).select('language, theme, email_notifications, push_notifications, marketing_notifications').single()
+  const user = await getAuthenticatedUser(client)
+  const { data, error } = await client.from('user_settings').upsert({ ...fields, user_id: user.id }, { onConflict: 'user_id' }).select('language, theme, email_notifications, push_notifications, marketing_notifications').single()
   if (error) throw error
   return data
 }
