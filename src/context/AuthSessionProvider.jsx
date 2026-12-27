@@ -26,7 +26,7 @@ export function AuthSessionProvider({ children }) {
           await touchSession()
         }
       } catch (error) {
-        console.error('Binova session check failed:', error)
+        console.error('Veltrix session check failed:', error)
       } finally {
         checkingRef.current = false
       }

@@ -8,7 +8,7 @@ export async function fetchInvestmentPlans() {
     .select('slug, name, estimated_return, return_label, status, minimum_deposit, maximum_deposit, duration_days, daily_profit_percentage, risk_level, color, badge, icon, description')
     .eq('status', 'active')
     .order('minimum_deposit', { ascending: true })
-    .limit(5)
+    .limit(7)
 
   if (error) throw error
   return data ?? []

@@ -59,7 +59,7 @@ function PushNotificationPrompt() {
     <section className="push-prompt" role="dialog" aria-modal="true" aria-labelledby="push-prompt-title">
       <button className="push-prompt-close" onClick={dismiss} aria-label="Close notification prompt"><X size={17} /></button>
       <div className="push-prompt-icon"><BellRing size={23} /></div>
-      <p className="push-prompt-overline">BINOVA ALERTS</p>
+      <p className="push-prompt-overline">VELTRIX ALERTS</p>
       <h2 id="push-prompt-title">Stay Updated</h2>
       <p className="push-prompt-copy">Enable notifications to receive instant updates about your account.</p>
       <div className="push-prompt-list"><span><Check size={13} /> Deposits and withdrawals</span><span><Check size={13} /> Investments and daily profit</span><span><Check size={13} /> Referral, security, and system alerts</span></div>

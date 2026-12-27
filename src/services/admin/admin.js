@@ -42,7 +42,22 @@ export function getAdminVerificationStatus() {
   const state = getVerificationState()
   const lockedUntil = state.lockedUntil > Date.now() ? state.lockedUntil : 0
   if (!lockedUntil && state.lockedUntil) setVerificationState({ failedAttempts: 0, lockedUntil: 0 })
-  return { failedAttempts: lockedUntil ? 5 : state.failedAttempts, lockedUntil }
+  return { failedAttempts: lockedUntil ? 5 : state.failedAttempts, lockedUntil, configured: true }
+}
+
+export async function fetchAdminVerificationStatus() {
+  const { data, error } = await requireClient().rpc('admin_get_verification_status')
+  if (error) throw error
+  const lockedUntil = data?.locked_until ? new Date(data.locked_until).getTime() : 0
+  const activeLock = lockedUntil > Date.now() ? lockedUntil : 0
+  const status = {
+    configured: data?.configured !== false,
+    failedAttempts: Number(data?.failed_attempts) || 0,
+    maxAttempts: Number(data?.max_attempts) || 5,
+    lockedUntil: activeLock,
+  }
+  setVerificationState({ failedAttempts: status.failedAttempts, lockedUntil: status.lockedUntil })
+  return status
 }
 
 async function verifyPasswordWithServer(password) {
@@ -54,20 +69,23 @@ async function verifyPasswordWithServer(password) {
 }
 
 export async function verifyAdminAccessPassword({ userId, password }) {
-  const state = getAdminVerificationStatus()
-  if (state.lockedUntil) return { success: false, lockedUntil: state.lockedUntil }
-
   const passwordMatches = await verifyPasswordWithServer(password)
   if (passwordMatches) {
     verifiedAdminUserId = userId
     setVerificationState({ failedAttempts: 0, lockedUntil: 0 })
-    return { success: true, lockedUntil: 0 }
+    return { success: true, failedAttempts: 0, lockedUntil: 0 }
   }
 
-  const failedAttempts = state.failedAttempts + 1
-  const lockedUntil = failedAttempts >= 5 ? Date.now() + ADMIN_VERIFICATION_WINDOW_MS : 0
-  setVerificationState({ failedAttempts, lockedUntil })
-  return { success: false, failedAttempts, lockedUntil }
+  try {
+    const serverStatus = await fetchAdminVerificationStatus()
+    return { success: false, ...serverStatus }
+  } catch {
+    const state = getAdminVerificationStatus()
+    const failedAttempts = state.failedAttempts + 1
+    const lockedUntil = failedAttempts >= 5 ? Date.now() + ADMIN_VERIFICATION_WINDOW_MS : 0
+    setVerificationState({ failedAttempts, lockedUntil })
+    return { success: false, failedAttempts, lockedUntil, maxAttempts: 5, configured: true }
+  }
 }
 
 export async function getAdminAccess() {
@@ -98,6 +116,12 @@ export async function fetchAdminOperations(status = null) {
   return data ?? { deposits: [], withdrawals: [], plans: [], wallet_addresses: [], referrals: [], audit_logs: [] }
 }
 
+export async function fetchAdminMaturityMonitor() {
+  const { data, error } = await requireClient().rpc('admin_maturity_monitor')
+  if (error) throw error
+  return data ?? { summary: {}, scheduler: { available: false, job_active: false, recent_runs: [] }, upcoming_maturities: [], recent_payouts: [] }
+}
+
 export async function fetchAdminUsers({ search = '', limit = 50, offset = 0 } = {}) {
   const { data, error } = await requireClient().rpc('admin_list_users', { p_search: search || null, p_limit: limit, p_offset: offset })
   if (error) throw error
@@ -122,7 +146,7 @@ export async function processWithdrawal(id, status, transactionHash = null, note
 export function subscribeAdmin(onChange) {
   const client = requireClient()
   const channel = client.channel('admin-live')
-  ;['profiles', 'wallets', 'deposits', 'withdrawals', 'user_investments', 'investment_plans', 'wallet_addresses', 'referrals', 'notifications', 'activity_logs', 'support_tickets'].forEach((table) => channel.on('postgres_changes', { event: '*', schema: 'public', table }, onChange))
+  ;['profiles', 'wallets', 'deposits', 'withdrawals', 'user_investments', 'investment_maturity_payouts', 'investment_plans', 'wallet_addresses', 'referrals', 'notifications', 'activity_logs', 'support_tickets'].forEach((table) => channel.on('postgres_changes', { event: '*', schema: 'public', table }, onChange))
   channel.subscribe()
   return () => client.removeChannel(channel)
 }

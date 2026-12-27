@@ -1,0 +1,884 @@
+:root {
+  --brand-primary: var(--color-jade-600);
+  --brand-primary-strong: var(--color-jade-700);
+  --brand-tint: var(--color-jade-100);
+  --surface: var(--color-surface);
+  --surface-muted: var(--color-surface-muted);
+  --ink: var(--color-text);
+  --ink-muted: var(--color-text-muted);
+  --outline: var(--color-border);
+}
+
+body {
+  background: var(--color-desktop-backdrop);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.app-frame,
+.auth-frame,
+.deposit-shell,
+.investment-shell,
+.wallet-shell,
+.withdraw-shell,
+.referral-shell,
+.profile-shell,
+.notifications-shell,
+.history-shell,
+.admin-shell,
+.admin-verification-page {
+width: min(100%, var(--app-max-width));
+  min-height: 100svh;
+  color: var(--ink);
+  background-color: var(--color-canvas);
+  box-shadow: none;
+}
+
+.dashboard-shell,
+.deposit-shell,
+.investment-shell,
+.wallet-shell,
+.withdraw-shell,
+.referral-shell,
+.profile-shell,
+.notifications-shell,
+.history-shell {
+  padding-top: calc(15px + env(safe-area-inset-top));
+}
+
+.deposit-navbar,
+.investment-navbar,
+.wallet-navbar,
+.withdraw-header,
+.referral-header,
+.profile-header,
+.notifications-header,
+.history-header {
+  background-color: rgba(6, 26, 20, 0.82);
+  border-bottom-color: var(--color-glass-border);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.auth-heading > p,
+.auth-field > span,
+.auth-switch,
+.wallet-intro > p:last-child {
+  color: var(--ink-muted);
+}
+
+.glass-card,
+.stat-card,
+.chart-card,
+.plan-card,
+.investment-card,
+.referral-card,
+.deposit-card,
+.available-balance,
+.available-card,
+.wallet-balance-card,
+.wallet-stat,
+.wallet-investment,
+.wallet-ledger,
+.withdraw-summary,
+.withdraw-form-card,
+.withdraw-notice,
+.referral-link-card,
+.referral-person,
+.referral-stats article,
+.notifications-tools > label,
+.notification-card,
+.history-card,
+.profile-card,
+.admin-stat,
+.admin-panel,
+.admin-coming,
+.investment-sheet,
+.history-sheet,
+.wallet-withdraw-sheet,
+.withdraw-sheet,
+.profile-dialog,
+.push-prompt {
+  color: var(--color-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+    linear-gradient(145deg, rgba(16, 53, 40, 0.88), rgba(10, 36, 27, 0.9));
+  border-color: var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(145%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(145%);
+}
+
+.action-icon,
+.stat-icon,
+.activity-icon,
+.plan-badge,
+.referral-icon,
+.notice-icon,
+.wallet-stat-icon,
+.wallet-investment-title > span,
+.ledger-icon,
+.admin-brand > span {
+  background-color: var(--brand-tint);
+}
+
+.auth-page > .auth-brand,
+.deposit-brand,
+.investment-title,
+.wallet-brand,
+.referral-header > div,
+.admin-brand {
+  color: var(--ink);
+}
+
+.auth-illustration .auth-asset {
+  filter: saturate(0.68) hue-rotate(52deg);
+}
+
+.deposit-warning,
+.network-warning,
+.notice-card,
+.security-note,
+.push-disabled-notice,
+.admin-role {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: rgba(167, 243, 208, 0.18);
+}
+
+.profile-dot,
+.investment-title .invest-brand-mark {
+  color: #ffffff !important;
+}
+
+.history-nav a,
+.history-nav a.active {
+  text-decoration: none;
+}
+
+.admin-loading {
+  color: var(--color-text-muted);
+  background: var(--color-secondary-background);
+}
+
+.admin-sidebar nav button.active,
+.admin-sidebar nav button:hover {
+  color: var(--brand-primary);
+}
+
+.admin-table tr,
+.admin-table td {
+  border-color: var(--outline);
+}
+
+.admin-status.completed,
+.admin-status.active,
+.status-approved,
+.status-active,
+.status-completed,
+.status-badge {
+  color: #147251;
+  background: #e5f3ec;
+}
+
+.admin-status.pending,
+.admin-status.processing,
+.status-pending {
+  color: #805c0b;
+  background: #fbf2d9;
+}
+
+.admin-status.rejected,
+.admin-status.suspended {
+  color: #ad424d;
+  background: #fae9e9;
+}
+
+.dashboard-shell .gold-particle,
+.investment-shell .invest-orb,
+.investment-shell .invest-particle {
+  opacity: 0.18;
+}
+
+.auth-heading h1 strong,
+.welcome-copy h1 em,
+.deposit-intro h1 em,
+.investment-intro h1 em,
+.wallet-intro h1 em {
+  color: var(--brand-primary);
+}
+
+.auth-submit,
+.submit-deposit,
+.invest-button,
+.confirm-button,
+.confirm-withdraw,
+.share-button,
+.table-action,
+.admin-panel-head > button,
+.admin-loading button,
+.gold-button {
+  min-height: 46px;
+  color: #ffffff;
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  box-shadow: 0 8px 20px rgba(22, 128, 106, 0.14);
+}
+
+.auth-submit:hover:not(:disabled),
+.submit-deposit:hover:not(:disabled),
+.invest-button:hover,
+.confirm-button:hover:not(:disabled),
+.share-button:hover,
+.table-action:hover:not(:disabled) {
+  background: var(--brand-primary-strong);
+}
+
+.auth-logo,
+.admin-brand > span,
+.brand-mark,
+.deposit-brand img,
+.wallet-brand img,
+.invest-brand-mark {
+  border-radius: 10px;
+}
+
+.auth-logo,
+.admin-brand > span {
+  color: #ffffff;
+  background: var(--brand-primary);
+}
+
+.brand-mark {
+  color: #ffffff;
+}
+
+.admin-brand-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgba(22, 128, 106, 0.2);
+}
+
+.auth-logo-image {
+  display: block;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(22, 128, 106, 0.18);
+}
+
+.auth-page > .auth-brand .auth-logo-image {
+  margin: 0 auto 7px;
+}
+
+.app-content {
+  padding: 0;
+}
+
+.dashboard-nav,
+.deposit-nav,
+.investment-nav,
+.wallet-nav,
+.history-nav {
+  position: fixed;
+  right: max(0px, calc((100vw - var(--app-max-width)) / 2));
+  bottom: 0;
+  left: max(0px, calc((100vw - var(--app-max-width)) / 2));
+  width: min(100%, var(--app-max-width));
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    rgba(10, 36, 27, 0.9);
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: 21px 21px 0 0;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.24), 0 0 20px rgba(16, 185, 129, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.app-frame .dashboard-nav,
+.app-frame .deposit-nav,
+.app-frame .investment-nav,
+.app-frame .wallet-nav,
+.app-frame .history-nav {
+  display: none !important;
+}
+
+.bottom-navigation .nav-item,
+.bottom-navigation a,
+.bottom-navigation button {
+  color: #9aafa4;
+}
+
+.bottom-navigation .nav-item.active,
+.bottom-navigation a.active,
+.bottom-navigation button.active {
+  color: #c0f0d1;
+}
+
+.dashboard-nav .nav-item.active span,
+.deposit-nav .nav-item.active span,
+.investment-nav .nav-item.active span,
+.wallet-nav .nav-item.active span {
+  background: var(--brand-tint);
+}
+
+.sheet-backdrop,
+.wallet-modal-backdrop,
+.history-sheet-backdrop,
+.profile-dialog-backdrop,
+.push-prompt-backdrop,
+.admin-sidebar-backdrop {
+  background: rgba(20, 43, 36, 0.48);
+  backdrop-filter: blur(10px);
+}
+
+.admin-shell {
+  display: block;
+}
+
+.admin-sidebar {
+  width: min(280px, 86vw);
+  background: var(--color-secondary-background);
+  border-right: 1px solid var(--color-glass-border);
+  box-shadow: 18px 0 48px rgba(0, 0, 0, 0.28);
+  transform: translateX(-105%);
+  transition: transform 220ms ease;
+}
+
+.admin-sidebar.open {
+  transform: translateX(0);
+}
+
+.admin-main {
+  width: 100%;
+  margin-left: 0;
+  padding: calc(17px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+}
+
+.admin-menu,
+.admin-brand button {
+  display: grid;
+}
+
+.admin-stat-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.admin-stat,
+.admin-panel,
+.admin-coming {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+    rgba(16, 53, 40, 0.72);
+  border-color: var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.admin-quick-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-table-wrap {
+  overscroll-behavior-x: contain;
+}
+
+.field-control,
+.social-button,
+.otp-inputs input,
+.deposit-input,
+.amount-input,
+.withdraw-field > div,
+.referral-search,
+.history-search,
+.notifications-tools > label,
+.admin-search {
+  color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.055);
+  border-color: var(--color-glass-border);
+}
+
+.field-control input,
+.deposit-input input,
+.amount-input input,
+.withdraw-field input,
+.referral-search input,
+.history-search input,
+.notifications-tools input,
+.admin-search input {
+  color: var(--color-text);
+}
+
+.field-control input::placeholder,
+.deposit-input input::placeholder,
+.withdraw-field input::placeholder,
+.referral-search input::placeholder,
+.history-search input::placeholder,
+.notifications-tools input::placeholder,
+.admin-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.qr-frame {
+  background: #ffffff;
+}
+
+.proof-upload {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--color-glass-border);
+}
+
+.auth-page,
+.auth-page h1,
+.auth-back,
+.auth-language,
+.auth-brand,
+.check-label,
+.field-control > svg,
+.field-control button,
+.social-button,
+.auth-footer span,
+.auth-heading p b,
+.security-note strong,
+.security-note small {
+  color: var(--color-text);
+}
+
+.auth-brand small,
+.auth-heading > p,
+.auth-field > span,
+.auth-switch,
+.auth-footer span,
+.or-divider,
+.otp-countdown,
+.check-label {
+  color: var(--color-text-muted);
+}
+
+.auth-submit,
+.submit-deposit,
+.invest-button,
+.confirm-button,
+.confirm-withdraw,
+.share-button,
+.table-action,
+.admin-panel-head > button,
+.admin-loading button,
+.gold-button {
+  color: #061A14;
+  background: var(--color-jade-600);
+  border-color: rgba(167, 243, 208, 0.24);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18), inset 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.auth-submit:hover:not(:disabled),
+.submit-deposit:hover:not(:disabled),
+.invest-button:hover,
+.confirm-button:hover:not(:disabled),
+.share-button:hover,
+.table-action:hover:not(:disabled) {
+  background: var(--color-jade-700);
+}
+
+.field-control,
+.social-button,
+.otp-inputs input,
+.deposit-input,
+.amount-input,
+.withdraw-field > div,
+.referral-search,
+.history-search,
+.notifications-tools > label,
+.admin-search {
+  background-color: rgba(255, 255, 255, 0.055);
+  border-color: var(--color-glass-border);
+}
+
+.field-control input,
+.deposit-input input,
+.amount-input input,
+.withdraw-field input,
+.referral-search input,
+.history-search input,
+.notifications-tools input,
+.admin-search input,
+.otp-inputs input {
+  color: var(--color-text);
+}
+
+.field-control input::placeholder,
+.deposit-input input::placeholder,
+.withdraw-field input::placeholder,
+.referral-search input::placeholder,
+.history-search input::placeholder,
+.notifications-tools input::placeholder,
+.admin-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.bottom-navigation {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(10, 36, 27, 0.9);
+  border-color: var(--color-glass-border);
+}
+
+.bottom-navigation .nav-item,
+.bottom-navigation a,
+.bottom-navigation button {
+  color: var(--color-text-muted);
+}
+
+.bottom-navigation .nav-item.active,
+.bottom-navigation a.active,
+.bottom-navigation button.active {
+  color: var(--color-mint);
+}
+
+.status-approved,
+.status-active,
+.status-completed,
+.admin-status.completed {
+  color: var(--color-mint);
+  background: rgba(16, 185, 129, 0.13);
+}
+
+.status-pending,
+.admin-status.pending,
+.admin-status.processing {
+  color: #f4d58a;
+  background: rgba(221, 169, 71, 0.14);
+}
+
+.status-rejected,
+.admin-status.rejected,
+.admin-status.suspended {
+  color: #ff9a9f;
+  background: rgba(199, 85, 95, 0.14);
+}
+
+.app-frame,
+.auth-frame {
+  color: var(--color-text);
+  background-color: var(--color-night);
+}
+
+.app-frame h1,
+.app-frame h2,
+.app-frame h3,
+.app-frame strong,
+.auth-frame h1,
+.auth-frame h2,
+.auth-frame h3,
+.auth-frame strong {
+  color: var(--color-text);
+}
+
+.app-frame p,
+.app-frame small,
+.app-frame label,
+.app-frame dt,
+.auth-frame p,
+.auth-frame small,
+.auth-frame label {
+  color: var(--color-text-muted);
+}
+
+.app-frame .status-approved,
+.app-frame .status-active,
+.app-frame .status-completed,
+.app-frame .status-processing,
+.app-frame .status-pending,
+.app-frame .status-rejected,
+.app-frame .status-failed,
+.app-frame .status-cancelled,
+.app-frame .status-badge,
+.app-frame .activity-positive,
+.app-frame .wallet-positive,
+.app-frame .admin-status,
+.app-frame .admin-status strong {
+  color: var(--color-mint);
+}
+
+.app-frame .status-pending,
+.app-frame .admin-status.pending,
+.app-frame .admin-status.processing {
+  color: #f4d58a;
+}
+
+.app-frame .status-rejected,
+.app-frame .status-failed,
+.app-frame .admin-status.rejected,
+.app-frame .admin-status.suspended {
+  color: #ff9a9f;
+}
+
+.app-frame .field-control,
+.app-frame .social-button,
+.app-frame .otp-inputs input,
+.app-frame .deposit-input,
+.app-frame .amount-input,
+.app-frame .withdraw-field > div,
+.app-frame .referral-search,
+.app-frame .history-search,
+.app-frame .notifications-tools > label,
+.app-frame .admin-search {
+  border-radius: 12px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+.app-frame .wallet-error,
+.app-frame .deposit-inline-error,
+.app-frame .auth-error,
+.app-frame .form-error {
+  color: #ff9a9f;
+}
+
+@media (max-width: 360px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investment-values {
+    gap: 4px;
+  }
+
+  .wallet-quick-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 431px) {
+  .app-frame,
+  .auth-frame,
+  .deposit-shell,
+  .investment-shell,
+  .wallet-shell,
+  .withdraw-shell,
+  .referral-shell,
+  .profile-shell,
+  .notifications-shell,
+  .history-shell,
+  .admin-shell,
+  .admin-verification-page {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 56px rgba(0, 0, 0, 0.34);
+  }
+}
+
+@media (hover: hover) {
+  .app-frame :is(.glass-card, .stat-card, .plan-card, .investment-card, .wallet-stat, .wallet-investment, .wallet-ledger, .notification-card, .history-card, .profile-card, .referral-person, .admin-stat, .admin-panel):hover {
+    border-color: rgba(167, 243, 208, 0.24);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 22px rgba(16, 185, 129, 0.07), inset 0 1px rgba(255, 255, 255, 0.12);
+  }
+}
+
+.investment-shell,
+.deposit-shell {
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 5% 18%, rgba(16, 185, 129, 0.09), transparent 27%),
+    radial-gradient(circle at 100% 58%, rgba(16, 185, 129, 0.07), transparent 30%),
+    var(--color-canvas);
+}
+
+.investment-navbar,
+.deposit-navbar,
+.investment-nav,
+.deposit-nav {
+  color: var(--color-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    rgba(10, 36, 27, 0.9);
+  border-color: var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.investment-shell :is(h1, h2, h3, strong, label),
+.deposit-shell :is(h1, h2, h3, strong, label) {
+  color: var(--color-text);
+}
+
+.investment-shell :is(.investment-title span, .investment-intro > p:last-child, .available-head p, .plan-card h3 span, .plan-description, .plan-range span, .plan-range i, .plan-facts span, .plan-meta, .plan-progress small, .sheet-plan-summary span, .sheet-field small, .sheet-progress > div, .terms-check),
+.deposit-shell :is(.deposit-brand span, .deposit-overline, .deposit-intro > p:last-child, .balance-sub, .step-heading p, .selected-network div span, .field-caption, .deposit-fields label > small, .proof-title p, .proof-title h3 span, .proof-upload > span, .notice-card p, .history-card span:not(.history-icon), .history-card small, .history-empty) {
+  color: var(--color-text-muted);
+}
+
+.investment-shell :is(.available-card, .plan-card, .investment-sheet),
+.deposit-shell :is(.available-balance, .deposit-card, .history-card, .history-empty, .notice-card) {
+  color: var(--color-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+    linear-gradient(145deg, rgba(16, 53, 40, 0.88), rgba(10, 36, 27, 0.9));
+  border-color: var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(145%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(145%);
+}
+
+.investment-shell :is(.investment-title, .investment-intro h1, .plans-heading h2, .plan-card h3, .plan-range strong, .plan-facts strong, .sheet-header h2, .sheet-plan-summary strong, .available-head strong, .available-bottom > strong),
+.deposit-shell :is(.deposit-brand, .deposit-intro h1, .step-heading h2, .available-balance > strong, .history-heading h2, .history-card strong, .proof-title h3, .notice-card h2) {
+  color: var(--color-text);
+}
+
+.investment-shell :is(.investment-intro h1 em, .plan-badge, .plan-facts .plan-profit, .plan-progress small, .sheet-results strong, .sheet-progress > div strong, .investment-nav .nav-item.active),
+.deposit-shell :is(.deposit-intro h1 em, .balance-label, .balance-label small, .network-chip, .deposit-warning, .deposit-fields label > span, .deposit-input b, .proof-upload, .proof-upload strong, .history-heading a, .notice-points span, .deposit-nav .nav-item.active) {
+  color: var(--color-mint);
+}
+
+.investment-shell :is(.filter-row button:not(.active), .amount-input, .quick-amounts button, .sheet-plan-summary, .sheet-results, .available-head button),
+.deposit-shell :is(.selected-network, .deposit-input, .wallet-address, .proof-upload, .remove-proof, .network-warning, .deposit-warning, .deposit-inline-error, .notice-card) {
+  background-color: var(--color-glass-base);
+  border-color: var(--color-glass-border);
+}
+
+.deposit-shell .selected-network {
+  background: var(--color-glass-base);
+}
+
+.investment-shell :is(.filter-row button:not(.active), .sheet-plan-summary, .quick-amounts button),
+.deposit-shell :is(.selected-network, .wallet-address, .deposit-fields label > span) {
+  color: var(--color-text);
+}
+
+.investment-shell .sheet-backdrop {
+  background: rgba(3, 17, 13, 0.72);
+}
+
+.investment-shell :is(.plan-progress > span, .sheet-progress > span) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.investment-nav .nav-item,
+.deposit-nav .nav-item {
+  color: var(--color-text-muted);
+}
+
+.investment-nav .nav-item.active,
+.deposit-nav .nav-item.active {
+  color: var(--color-mint);
+}
+
+.investment-nav .nav-item.active span,
+.deposit-nav .nav-item.active span {
+  background: rgba(16, 185, 129, 0.17);
+}
+
+.wallet-shell,
+.withdraw-shell,
+.history-shell,
+.profile-shell,
+.referral-shell,
+.notifications-shell {
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 100% 7%, rgba(16, 185, 129, 0.08), transparent 28%),
+    var(--color-canvas);
+}
+
+.wallet-shell :is(h1, h2, h3, strong, label),
+.withdraw-shell :is(h1, h2, h3, strong, label),
+.history-shell :is(h1, h2, h3, strong, label),
+.profile-shell :is(h1, h2, h3, strong, label),
+.referral-shell :is(h1, h2, h3, strong, label),
+.notifications-shell :is(h1, h2, h3, strong, label) {
+  color: var(--color-text);
+}
+
+.wallet-shell :is(p, small, dt, .wallet-currency, .wallet-balance-top, .wallet-investment-line, .ledger-row small, .wallet-stat small, .wallet-section-heading > svg),
+.withdraw-shell :is(p, small, dt, .withdraw-field > span, .withdraw-breakdown small, .withdraw-confirm span),
+.history-shell :is(p, small, dt, .history-header small, .history-intro span, .history-card-copy small, .history-card-value small, .history-card-arrow, .history-detail-row span, .history-date-title),
+.profile-shell :is(p, small, dt, .profile-header small, .profile-hero-copy p, .profile-hero-copy small, .detail-row span, .security-row span, .setting-row span, .language-row span, .app-version),
+.referral-shell :is(p, small, dt, .referral-header small, .referral-overline, .referral-stats small, .referral-person-main small, .referral-link-card p:not(.referral-overline)),
+.notifications-shell :is(p, small, dt, .notifications-header small, .notifications-intro span, .notification-copy small, .notification-copy time, .notification-actions) {
+  color: var(--color-text-muted);
+}
+
+.wallet-shell :is(.wallet-balance-card, .wallet-stat, .wallet-investment, .wallet-ledger, .wallet-empty, .withdraw-sheet),
+.withdraw-shell :is(.withdraw-summary, .withdraw-form-card, .withdraw-notice, .withdraw-list article, .withdraw-empty),
+.history-shell :is(.history-search, .history-date-panel, .history-card, .history-sheet, .history-state),
+.profile-shell :is(.profile-hero, .profile-card, .profile-dialog),
+.referral-shell :is(.referral-stats article, .referral-link-card, .referral-person, .referral-empty),
+.notifications-shell :is(.notifications-tools > label, .notification-card, .notifications-empty, .push-disabled-notice) {
+  color: var(--color-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+    linear-gradient(145deg, rgba(16, 53, 40, 0.88), rgba(10, 36, 27, 0.9));
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(145%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(145%);
+}
+
+.wallet-navbar,
+.withdraw-header,
+.history-header,
+.profile-header,
+.referral-header,
+.notifications-header {
+  color: var(--color-text);
+  background: rgba(6, 26, 20, 0.82);
+  border-color: var(--color-glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.wallet-shell :is(.wallet-brand span, .wallet-overline, .wallet-intro > p:last-child, .wallet-balance-top button, .wallet-quick-grid a, .wallet-quick-grid button, .wallet-quick-grid span, .wallet-investment-title small),
+.withdraw-shell :is(.withdraw-header > a, .withdraw-header > button, .network-select small, .withdraw-summary-grid small, .withdraw-field > span small),
+.history-shell :is(.history-header > a, .history-header-actions button, .history-search, .history-search input, .history-search kbd, .history-filter-row button, .history-date-row button, .history-date-title button, .history-state strong, .history-detail-row strong),
+.profile-shell :is(.profile-header > a, .profile-header > button, .detail-row b, .support-row, .language-row select, .profile-form input, .password-form input),
+.referral-shell :is(.referral-header > a, .referral-url-row span, .referral-search, .referral-search input, .referral-filters button),
+.notifications-shell :is(.notifications-header > a, .notifications-tools label, .notifications-tools input, .notification-filters button, .notification-actions button, .notifications-empty strong) {
+  color: var(--color-text);
+}
+
+.wallet-shell :is(.wallet-quick-grid a, .wallet-quick-grid button, .wallet-balance-top button),
+.withdraw-shell .withdraw-field > div,
+.history-shell :is(.history-search, .history-date-panel),
+.profile-shell :is(.profile-form input, .password-form input, .language-row select),
+.referral-shell :is(.referral-code-row, .referral-url-row, .referral-search),
+.notifications-shell :is(.notifications-tools > label, .notifications-tools input) {
+  color: var(--color-text);
+  background-color: var(--color-glass-base);
+  border-color: var(--color-glass-border);
+}
+
+.wallet-shell .wallet-progress {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wallet-modal-backdrop,
+.history-sheet-backdrop,
+.profile-dialog-backdrop {
+  background: rgba(3, 17, 13, 0.72);
+}
+
+.profile-shell .profile-avatar,
+.referral-shell .referral-code-row,
+.referral-shell .referral-url-row {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: var(--color-glass-border);
+}
+
+.profile-shell .profile-avatar {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.34), rgba(16, 53, 40, 0.92));
+}
+
+.deposit-shell .wallet-loading div {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), rgba(167, 243, 208, 0.14), rgba(255, 255, 255, 0.035));
+}
+
+.wallet-nav .nav-item.active,
+.history-nav .nav-item.active {
+  color: var(--color-mint);
+}
+
+.history-shell .status-cancelled,
+.wallet-shell .wallet-positive,
+.history-shell .activity-positive {
+  color: var(--color-mint);
+}

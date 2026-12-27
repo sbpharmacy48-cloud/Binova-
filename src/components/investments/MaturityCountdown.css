@@ -1,0 +1,32 @@
+.maturity-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: #16806a;
+  background: rgba(22, 128, 106, 0.12);
+  border: 1px solid rgba(22, 128, 106, 0.22);
+  white-space: nowrap;
+}
+
+.maturity-countdown.is-matured {
+  color: #109468;
+  background: rgba(16, 148, 104, 0.12);
+  border-color: rgba(16, 148, 104, 0.24);
+}
+
+.maturity-countdown.is-compact {
+  padding: 3px 7px;
+  font-size: 9px;
+}
+
+html[data-theme='dark'] .maturity-countdown {
+  color: #7ee3be;
+  background: rgba(67, 211, 187, 0.12);
+  border-color: rgba(67, 211, 187, 0.26);
+}

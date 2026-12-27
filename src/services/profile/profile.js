@@ -18,6 +18,12 @@ export async function fetchProfileData() {
   return { profile, settings, user: user?.user ?? null }
 }
 
+export async function fetchProfileTheme() {
+  const { data, error } = await requireClient().from('user_settings').select('theme').maybeSingle()
+  if (error) throw error
+  return data?.theme ?? null
+}
+
 export async function updateProfile(fields) {
   const { data, error } = await requireClient().from('profiles').update(fields).select('id, full_name, username, email, phone, country, avatar_url, email_verified, account_status, created_at').single()
   if (error) throw error

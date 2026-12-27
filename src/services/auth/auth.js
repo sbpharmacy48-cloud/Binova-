@@ -1,3 +1,4 @@
+import { getAuthRedirectUrl } from '../../config/env'
 import { setRememberMe, supabase } from '../supabase/client'
 import { claimSession, releaseSession } from './session'
 import { clearAdminVerification } from '../admin/admin'
@@ -19,6 +20,7 @@ export async function signUp({ email, password, fullName, username, phone, refer
     email,
     password,
     options: {
+      emailRedirectTo: getAuthRedirectUrl('/auth/callback'),
       data: { full_name: fullName, username, phone: phone || null, referral_code: referralCode || null },
     },
   })
@@ -27,7 +29,9 @@ export async function signUp({ email, password, fullName, username, phone, refer
 }
 
 export async function sendPasswordReset(email) {
-  return requireClient().auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` })
+  return requireClient().auth.resetPasswordForEmail(email, {
+    redirectTo: getAuthRedirectUrl('/reset-password'),
+  })
 }
 
 export async function updatePassword(password) {
@@ -57,7 +61,12 @@ export async function getCurrentUser() {
 }
 
 export async function sendSocialAuth(provider) {
-  return requireClient().auth.signInWithOAuth({ provider, options: { redirectTo: `${window.location.origin}/auth/callback` } })
+  return requireClient().auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: getAuthRedirectUrl('/auth/callback'),
+    },
+  })
 }
 
 export async function signOut() {

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
 import { ArrowLeft, Bell, BellRing, Check, ChevronRight, Clock3, Gift, Search, ShieldAlert, Trash2, TrendingUp, WalletCards } from 'lucide-react'
+import AppPageHeader from '../../components/common/AppPageHeader'
 import { enableWebPush, fetchNotifications, getPushPermission, getPushSupport, markAllNotificationsRead, markNotificationRead, deleteNotification, subscribeNotifications, syncWebPushSubscription } from '../../services/notification/notifications'
 import './NotificationsPage.css'
 
@@ -42,9 +43,9 @@ function NotificationsPage() {
   const pushBlocked = pushPermission === 'denied'
 
   return <main className="notifications-shell">
-    <header className="notifications-header"><Link to="/dashboard" aria-label="Back to dashboard"><ArrowLeft size={19} /></Link><div><strong>Notifications</strong><small>Stay in the loop</small></div><BellRing size={19} /></header>
+    <AppPageHeader subtitle="Notifications" backTo="/dashboard" backLabel="Back to dashboard" actions={<span className="app-page-header__static-action" aria-hidden="true"><BellRing /></span>} />
     <section className="notifications-intro"><div><p>ACCOUNT UPDATES</p><h1>Everything in one place.</h1><span>{notifications.filter((item) => !item.is_read).length} unread updates</span></div><button className="push-button" onClick={enablePush} disabled={pushEnabled || !getPushSupport() || pushBlocked}>{pushEnabled ? <Check size={15} /> : <BellRing size={15} />} {pushEnabled ? 'Push on' : pushBlocked ? 'Push blocked' : getPushSupport() ? 'Enable push' : 'Push unavailable'}</button></section>
-    {pushBlocked && <div className="push-disabled-notice"><ShieldAlert size={16} /><span><strong>Push Notifications are Disabled</strong><small>Enable notifications for BINOVA in your browser settings, then return here.</small></span></div>}
+    {pushBlocked && <div className="push-disabled-notice"><ShieldAlert size={16} /><span><strong>Push Notifications are Disabled</strong><small>Enable notifications for VELTRIX in your browser settings, then return here.</small></span></div>}
     <div className="notifications-tools"><label><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search notifications" /></label><button onClick={markAll}>Mark all read</button></div>
     <div className="notification-filters">{filters.map((item) => <button key={item} className={filter === item ? 'selected' : ''} onClick={() => setFilter(item)}>{item}</button>)}</div>
     {loading ? <div className="notifications-empty">Loading updates...</div> : visible.length ? <section className="notification-list">{visible.map((item) => { const Icon = typeIcons[item.type] || Bell; return <article className={`notification-card ${item.is_read ? 'read' : 'unread'}`} key={item.id} onClick={() => markRead(item)}><span className={`notification-icon ${item.type}`}><Icon size={17} /></span><div className="notification-copy"><div><strong>{item.title}</strong><small>{typeLabels[item.type] || item.type}</small></div><p>{item.message}</p><time><Clock3 size={11} /> {formatDate(item.created_at)}</time></div><div className="notification-actions">{!item.is_read && <i aria-label="Unread" />}{item.action_url && <ChevronRight size={16} />}<button onClick={(event) => { event.stopPropagation(); remove(item.id) }} aria-label="Delete notification"><Trash2 size={14} /></button></div></article>})}</section> : <div className="notifications-empty"><Bell size={22} /><strong>No notifications here</strong><span>New account activity will appear in this space.</span></div>}

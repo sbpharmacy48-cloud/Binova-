@@ -38,17 +38,18 @@ as $$
 declare password_matches boolean;
 begin
   if not public.is_admin() then raise exception 'Admin access required'; end if;
-  -- Keep this comparison behind the RPC boundary so the password is not shipped in the browser bundle.
-  password_matches := p_password = 'Sultan@00';
+  -- Hardcoded password removed. Use 202612270002_admin_security_and_monitor.sql
+  -- to configure a bcrypt-hashed admin access secret via public.admin_set_access_password().
+  password_matches := false;
   insert into public.activity_logs(user_id, action, entity_type, description, metadata)
   values (
     auth.uid(),
     'security_event',
     'admin_verification',
-    case when password_matches then 'Admin verification succeeded' else 'Admin verification failed' end,
-    coalesce(p_metadata, '{}'::jsonb) || jsonb_build_object('success', password_matches)
+    'Admin verification blocked until hashed secret migration is applied',
+    coalesce(p_metadata, '{}'::jsonb) || jsonb_build_object('success', false, 'reason', 'legacy_stub')
   );
-  return password_matches;
+  raise exception 'Admin access password verification requires migration 202612270002_admin_security_and_monitor.sql.';
 end;
 $$;
 

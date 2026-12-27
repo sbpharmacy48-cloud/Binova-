@@ -39,7 +39,9 @@ function buildItem(transaction, sources) {
     source: 'transactions',
     type: transaction.type,
     category: categoryFor(transaction.type),
-    label: typeLabel(transaction.type),
+    label: transaction.type === 'profit' && transaction.metadata?.event === 'maturity_payout'
+      ? 'Maturity Payout'
+      : typeLabel(transaction.type),
     amount: Number(transaction.amount || 0),
     currency: transaction.currency || 'USD',
     status,

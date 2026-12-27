@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 
-export function PagePlaceholder({ eyebrow = 'Binova foundation', title, description, loading, error, onRetry }) {
+export function PagePlaceholder({ eyebrow = 'Veltrix foundation', title, description, loading, error, onRetry }) {
   return (
     <motion.section
       className="page-placeholder"

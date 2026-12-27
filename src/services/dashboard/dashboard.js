@@ -11,10 +11,10 @@ export async function fetchDashboardData() {
     client.from('profiles').select('full_name, avatar_url, referral_code').maybeSingle(),
     client.from('wallets').select('main_balance, profit_balance, referral_balance, pending_deposit, total_profit, total_deposit').maybeSingle(),
     client.from('user_investments').select('id, amount, expected_return, current_profit, start_date, end_date, status, plan_id').in('status', ['active', 'processing', 'pending']).order('created_at', { ascending: false }).limit(3),
-    client.from('investment_plans').select('id, name, daily_profit_percentage, duration_days, description').eq('status', 'active'),
+    client.from('investment_plans').select('id, name, daily_profit_percentage, duration_days, description'),
     client.from('deposits').select('id, amount, currency, network, status, created_at').order('created_at', { ascending: false }).limit(3),
     client.from('withdrawals').select('id, amount, currency, network, status, created_at').order('created_at', { ascending: false }).limit(3),
-    client.from('transactions').select('id, type, amount, currency, description, created_at').order('created_at', { ascending: false }).limit(5),
+    client.from('transactions').select('id, type, amount, currency, description, created_at').order('created_at', { ascending: false }).limit(50),
     client.from('referrals').select('id, commission, status').limit(100),
     client.from('notifications').select('id', { count: 'exact', head: true }).eq('is_read', false),
   ])

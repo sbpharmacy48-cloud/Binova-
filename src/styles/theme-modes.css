@@ -1,0 +1,416 @@
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-evergreen-950: #F3F8F5;
+  --color-evergreen-900: #E8F1EB;
+  --color-jade-700: #047857;
+  --color-jade-600: #059669;
+  --color-jade-100: #D1FAE5;
+  --color-canvas: #F3F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E8F1EB;
+  --color-text: #14372B;
+  --color-text-muted: #5B7066;
+  --color-border: rgba(20, 55, 43, 0.13);
+  --color-success: #047857;
+  --color-warning: #865B13;
+  --color-danger: #B84450;
+  --color-highlight: #A67C36;
+  --color-desktop-backdrop: #E4EEE8;
+  --color-night: #F3F8F5;
+  --color-secondary-background: #E8F1EB;
+  --color-elevated-surface: #FFFFFF;
+  --color-mint: #047857;
+  --color-mint-light: #065F46;
+  --color-glass-base: rgba(255, 255, 255, 0.72);
+  --color-glass-raised: rgba(255, 255, 255, 0.88);
+  --color-glass-border: rgba(20, 55, 43, 0.13);
+  --color-glass-edge: rgba(5, 150, 105, 0.24);
+  --color-glass-light: #047857;
+  --shadow-glass: 0 14px 34px rgba(24, 59, 43, 0.1), inset 0 1px rgba(255, 255, 255, 0.8);
+  --bg: var(--color-canvas);
+  --card: var(--color-surface);
+  --card-soft: var(--color-surface-muted);
+  --gold: var(--color-jade-600);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --brand-primary: var(--color-jade-600);
+  --brand-primary-strong: var(--color-jade-700);
+  --brand-tint: rgba(5, 150, 105, 0.1);
+  --surface: var(--color-surface);
+  --surface-muted: var(--color-surface-muted);
+  --ink: var(--color-text);
+  --ink-muted: var(--color-text-muted);
+  --outline: var(--color-border);
+}
+
+:root[data-theme='light'] {
+  background: var(--color-desktop-backdrop);
+}
+
+:root[data-theme='light'] body {
+  color-scheme: light;
+  background: var(--color-desktop-backdrop);
+}
+
+:root[data-theme='light'] :is(
+  .app-frame,
+  .auth-frame,
+  .landing-page,
+  .dashboard-shell,
+  .investment-shell,
+  .deposit-shell,
+  .wallet-shell,
+  .withdraw-shell,
+  .history-shell,
+  .profile-shell,
+  .referral-shell,
+  .notifications-shell,
+  .admin-shell,
+  .admin-verification-page
+) {
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 12% 5%, rgba(5, 150, 105, 0.08), transparent 34%),
+    radial-gradient(ellipse at 100% 36%, rgba(5, 150, 105, 0.045), transparent 30%),
+    var(--color-canvas);
+  box-shadow: 0 14px 40px rgba(24, 59, 43, 0.08);
+}
+
+:root[data-theme='light'] :is(
+  .app-frame,
+  .auth-frame,
+  .landing-page,
+  .dashboard-shell,
+  .investment-shell,
+  .deposit-shell,
+  .wallet-shell,
+  .withdraw-shell,
+  .history-shell,
+  .profile-shell,
+  .referral-shell,
+  .notifications-shell,
+  .admin-shell,
+  .admin-verification-page
+) :is(h1, h2, h3, strong, label, dt, dd) {
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] :is(
+  .app-frame,
+  .auth-frame,
+  .landing-page,
+  .dashboard-shell,
+  .investment-shell,
+  .deposit-shell,
+  .wallet-shell,
+  .withdraw-shell,
+  .history-shell,
+  .profile-shell,
+  .referral-shell,
+  .notifications-shell,
+  .admin-shell,
+  .admin-verification-page
+) :is(p, small, .subtle-copy, .muted, .muted-copy) {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme='light'] :is(
+  .glass-card,
+  .stat-card,
+  .chart-card,
+  .plan-card,
+  .investment-card,
+  .referral-card,
+  .deposit-card,
+  .available-balance,
+  .available-card,
+  .wallet-balance-card,
+  .wallet-stat,
+  .wallet-investment,
+  .wallet-ledger,
+  .withdraw-summary,
+  .withdraw-form-card,
+  .withdraw-notice,
+  .referral-link-card,
+  .referral-person,
+  .referral-stats article,
+  .notifications-tools > label,
+  .notification-card,
+  .history-card,
+  .profile-hero,
+  .profile-card,
+  .admin-stat,
+  .admin-panel,
+  .admin-coming,
+  .investment-sheet,
+  .history-sheet,
+  .wallet-withdraw-sheet,
+  .withdraw-sheet,
+  .profile-dialog,
+  .push-prompt,
+  .history-date-panel,
+  .history-state,
+  .referral-empty,
+  .notifications-empty,
+  .withdraw-empty
+) {
+  color: var(--color-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72)),
+    var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(125%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(125%);
+}
+
+:root[data-theme='light'] :is(
+  .field-control,
+  .social-button,
+  .otp-inputs input,
+  .deposit-input,
+  .amount-input,
+  .withdraw-field > div,
+  .referral-search,
+  .history-search,
+  .notifications-tools > label,
+  .admin-search,
+  .profile-form input,
+  .password-form input,
+  .language-row select,
+  .wallet-address,
+  .referral-code-row,
+  .referral-url-row
+) {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--color-border);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.82);
+}
+
+:root[data-theme='light'] :is(
+  input,
+  textarea,
+  select,
+  .field-control input,
+  .deposit-input input,
+  .amount-input input,
+  .withdraw-field input,
+  .referral-search input,
+  .history-search input,
+  .notifications-tools input,
+  .admin-search input,
+  .profile-form input,
+  .password-form input
+) {
+  color: var(--color-text);
+  color-scheme: light;
+}
+
+:root[data-theme='light'] :is(
+  input,
+  textarea,
+  .field-control input,
+  .deposit-input input,
+  .withdraw-field input,
+  .referral-search input,
+  .history-search input,
+  .notifications-tools input,
+  .admin-search input
+)::placeholder {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme='light'] .app-page-header {
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(5, 150, 105, 0.12), transparent 62%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.64)) padding-box,
+    linear-gradient(120deg, rgba(5, 120, 87, 0.32), rgba(255, 255, 255, 0.8) 48%, rgba(5, 150, 105, 0.24)) border-box;
+  box-shadow: 0 12px 30px rgba(24, 59, 43, 0.12), inset 0 1px rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme='light'] .app-page-header::before {
+  background: linear-gradient(90deg, transparent, rgba(4, 120, 87, 0.35), transparent);
+}
+
+:root[data-theme='light'] .app-page-header__brand {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+  border-color: rgba(20, 55, 43, 0.1);
+}
+
+:root[data-theme='light'] .app-page-header__brand strong {
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] .app-page-header__brand span {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme='light'] :is(
+  .app-page-header__leading > a,
+  .app-page-header__leading > button,
+  .app-page-header__actions > a,
+  .app-page-header__actions > button,
+  .app-page-header__actions > .app-page-header__static-action
+) {
+  color: var(--color-jade-700);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.68));
+  border-color: var(--color-border);
+  box-shadow: 0 4px 12px rgba(24, 59, 43, 0.06), inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme='light'] .app-page-header__actions .profile-dot,
+:root[data-theme='light'] .app-page-header__actions .avatar-button {
+  color: var(--color-jade-700);
+  background: linear-gradient(145deg, #FFFFFF, #E3F2E9);
+}
+
+:root[data-theme='light'] .app-page-header__actions .notification-button span,
+:root[data-theme='light'] .app-page-header__actions > button > i {
+  color: #FFFFFF;
+  background: var(--color-jade-700);
+  border-color: #FFFFFF;
+}
+
+:root[data-theme='light'] .dashboard-shell .quick-action {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme='light'] .dashboard-shell .quick-action:hover {
+  color: var(--color-text);
+  background: rgba(5, 150, 105, 0.07);
+}
+
+:root[data-theme='light'] .dashboard-shell :is(
+  .action-icon,
+  .stat-icon,
+  .activity-icon,
+  .referral-icon,
+  .plan-badge
+) {
+  color: var(--color-jade-700);
+  background: linear-gradient(145deg, rgba(5, 150, 105, 0.13), rgba(5, 150, 105, 0.06));
+  border-color: rgba(4, 120, 87, 0.2);
+  box-shadow: 0 5px 14px rgba(24, 59, 43, 0.08), inset 0 1px rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme='light'] .dashboard-shell .market-unavailable > svg {
+  color: var(--color-jade-700);
+}
+
+:root[data-theme='light'] .dashboard-shell .more-button,
+:root[data-theme='light'] .dashboard-shell .text-button {
+  color: var(--color-jade-700);
+}
+
+:root[data-theme='light'] .dashboard-shell .more-button {
+  background: rgba(5, 150, 105, 0.07);
+  border-color: var(--color-border);
+}
+
+:root[data-theme='light'] .dashboard-shell .referral-code {
+  color: var(--color-text);
+  background: rgba(5, 150, 105, 0.055);
+  border-color: rgba(4, 120, 87, 0.2);
+}
+
+:root[data-theme='light'] .dashboard-shell .referral-code button {
+  color: var(--color-jade-700);
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(4, 120, 87, 0.18);
+}
+
+:root[data-theme='light'] .dashboard-shell .live-market-change.positive,
+:root[data-theme='light'] .dashboard-shell .live-market-footer span:first-child {
+  color: var(--color-jade-700);
+}
+
+:root[data-theme='light'] .dashboard-shell .live-market-change.positive {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(4, 120, 87, 0.18);
+}
+
+:root[data-theme='light'] .dashboard-shell .live-market-change.negative {
+  color: #B84450;
+  background: rgba(184, 68, 80, 0.08);
+  border-color: rgba(184, 68, 80, 0.16);
+}
+
+:root[data-theme='light'] :is(
+  .bottom-navigation,
+  .dashboard-nav,
+  .deposit-nav,
+  .investment-nav,
+  .wallet-nav,
+  .history-nav
+) {
+  color: var(--color-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72)),
+    rgba(255, 255, 255, 0.8);
+  border-color: var(--color-border);
+  box-shadow: 0 12px 30px rgba(24, 59, 43, 0.12), inset 0 1px rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme='light'] .bottom-navigation .nav-item,
+:root[data-theme='light'] .bottom-navigation a,
+:root[data-theme='light'] .bottom-navigation button {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme='light'] .bottom-navigation .nav-item.active,
+:root[data-theme='light'] .bottom-navigation a.active,
+:root[data-theme='light'] .bottom-navigation button.active {
+  color: var(--color-jade-700);
+  background: rgba(5, 150, 105, 0.1);
+}
+
+:root[data-theme='light'] :is(
+  .sheet-backdrop,
+  .wallet-modal-backdrop,
+  .history-sheet-backdrop,
+  .profile-dialog-backdrop,
+  .push-prompt-backdrop,
+  .admin-sidebar-backdrop
+) {
+  background: rgba(19, 49, 37, 0.34);
+}
+
+:root[data-theme='light'] :is(
+  .auth-submit,
+  .submit-deposit,
+  .invest-button,
+  .confirm-button,
+  .confirm-withdraw,
+  .share-button,
+  .table-action,
+  .admin-panel-head > button,
+  .admin-loading button,
+  .gold-button,
+  .withdraw-submit
+) {
+  color: #FFFFFF;
+  background: var(--color-jade-700);
+  border-color: var(--color-jade-700);
+}
+
+:root[data-theme='light'] :is(.status-approved, .status-active, .status-completed, .status-pending, .status-rejected, .status-cancelled) {
+  border-color: transparent;
+}
+
+:root[data-theme='light'] :is(.status-approved, .status-active, .status-completed) {
+  color: #047857;
+  background: rgba(5, 150, 105, 0.12);
+}
+
+:root[data-theme='light'] :is(.status-pending) {
+  color: #865B13;
+  background: rgba(221, 169, 71, 0.16);
+}
+
+:root[data-theme='light'] :is(.status-rejected, .status-cancelled) {
+  color: #B84450;
+  background: rgba(184, 68, 80, 0.1);
+}

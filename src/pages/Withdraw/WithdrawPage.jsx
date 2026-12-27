@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
-import { ArrowLeft, Bell, ChevronDown, Clock3, Copy, ExternalLink, ShieldCheck, WalletCards } from 'lucide-react'
+import { Bell, ChevronDown, Clock3, Copy, ExternalLink, ShieldCheck, WalletCards } from 'lucide-react'
+import AppPageHeader from '../../components/common/AppPageHeader'
 import { fetchWithdrawData, requestWithdrawal, subscribeWithdraw } from '../../services/wallet/withdraw'
 import './WithdrawPage.css'
 
@@ -59,7 +60,7 @@ function WithdrawPage() {
   const copy = async (value) => { await navigator.clipboard?.writeText(value); toast.success('Wallet address copied') }
 
   return <main className="withdraw-shell">
-    <header className="withdraw-header"><Link to="/wallet" aria-label="Back to wallet"><ArrowLeft size={19} /></Link><div><strong>Withdraw</strong><small>Move funds securely</small></div><Link to="/notifications" aria-label="Notifications"><Bell size={19} /></Link></header>
+    <AppPageHeader subtitle="Withdraw" backTo="/wallet" backLabel="Back to wallet" actions={<Link to="/notifications" aria-label="Notifications"><Bell size={19} /></Link>} />
     {error && <div className="withdraw-error">{error}<button onClick={() => setError('')}>Dismiss</button></div>}
     <section className="withdraw-summary"><div className="withdraw-summary-glow" /><p>AVAILABLE BALANCE</p><strong>{loading ? '...' : money(data.wallet?.main_balance)}</strong><div className="withdraw-summary-grid"><span><small>Pending withdraw</small><b>{money(data.wallet?.pending_withdrawal)}</b></span><span><small>Total withdrawn</small><b>{money(data.wallet?.total_withdrawal)}</b></span></div></section>
     <form className="withdraw-form-card" onSubmit={submit}><div className="withdraw-section-title"><div><p>WITHDRAWAL NETWORK</p><h2>Choose where to send</h2></div><ShieldCheck size={18} /></div><div className="network-select"><WalletCards size={18} /><div><strong>USDT (BEP20)</strong><small>Binance Smart Chain</small></div><ChevronDown size={16} /></div><label className="withdraw-field"><span>Destination wallet address</span><div><input value={address} onChange={(event) => setAddress(event.target.value)} placeholder="Paste BEP20 address" autoComplete="off" /><button type="button" onClick={() => copy(address)} aria-label="Copy wallet address"><Copy size={16} /></button></div></label><label className="withdraw-field"><span>Amount <small>Available {money(available)}</small></span><div><input type="number" min={minimum} max={maximum} step="0.01" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="0.00" /><button type="button" onClick={() => setAmount(String(available))}>MAX</button></div></label>{formError && <p className="field-error">{formError}</p>}<div className="withdraw-breakdown"><span><small>Withdraw fee</small><b>{money(fee)}</b></span><span><small>Estimated receive</small><b className="receive">{money(receive)}</b></span><span><small>Minimum withdrawal</small><b>{money(minimum)}</b></span><span><small>Maximum withdrawal</small><b>{money(maximum)}</b></span></div><div className="withdraw-confirm"><div><span>Amount</span><b>{money(numericAmount)}</b></div><div><span>Network</span><b>USDT · BEP20</b></div><div><span>Fee</span><b>{money(fee)}</b></div><div><span>You receive</span><b className="receive">{money(receive)}</b></div><div className="confirm-address"><span>Destination</span><b>{shortAddress(address)}</b></div></div><button className="withdraw-submit" disabled={busy || loading}>{busy ? 'Submitting...' : 'Request withdrawal'} <ExternalLink size={17} /></button></form>

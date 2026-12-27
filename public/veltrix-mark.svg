@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="veltrix-bg" x1="20" y1="12" x2="172" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#167B68"/>
+      <stop offset="1" stop-color="#0B493E"/>
+    </linearGradient>
+    <linearGradient id="veltrix-mark" x1="49" y1="48" x2="149" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5FFF8"/>
+      <stop offset="1" stop-color="#B9EBD6"/>
+    </linearGradient>
+    <radialGradient id="veltrix-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 102 -102 0 42 21)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#76D8BA" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#76D8BA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="48" fill="url(#veltrix-bg)"/>
+  <rect width="192" height="192" rx="48" fill="url(#veltrix-glow)"/>
+  <rect x="1" y="1" width="190" height="190" rx="47" stroke="#E6FFF4" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M43 47h27l29 72 29-72h25l-42 102H84L43 47Z" fill="url(#veltrix-mark)"/>
+  <path d="M119 45h31v31" stroke="#F3C66D" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle cx="151" cy="42" r="5" fill="#FFE3A0"/>
+</svg>

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
-import { ArrowDownLeft, ArrowLeft, ArrowUpRight, CalendarDays, ChevronRight, CircleDollarSign, Clock3, Copy, Filter, Gift, History as HistoryIcon, Home, Search, TrendingUp, WalletCards, X } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, ChevronRight, CircleDollarSign, Clock3, Copy, Filter, Gift, History as HistoryIcon, Search, TrendingUp, WalletCards, X } from 'lucide-react'
+import AppPageHeader from '../../components/common/AppPageHeader'
 import { fetchHistory, subscribeHistory } from '../../services/history/history'
 import './HistoryPage.css'
 
@@ -86,7 +86,18 @@ function HistoryPage() {
     const timer = window.setTimeout(load, 0)
     let unsubscribe
     try { unsubscribe = subscribeHistory(load) } catch { unsubscribe = undefined }
-    return () => { window.clearTimeout(timer); unsubscribe?.() }
+    const handleKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        searchInputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('keydown', handleKeyDown)
+      unsubscribe?.()
+    }
   }, [load])
 
   const visible = useMemo(() => {
@@ -98,13 +109,12 @@ function HistoryPage() {
   }, [dateFilter, filter, items, search])
 
   return <main className="history-shell">
-    <header className="history-header"><Link to="/dashboard" aria-label="Back to dashboard"><ArrowLeft size={19} /></Link><div><strong>History</strong><small>All account activity</small></div><div className="history-header-actions"><button onClick={() => searchInputRef.current?.focus()} aria-label="Focus search"><Search size={18} /></button><button onClick={() => setShowFilters((value) => !value)} aria-label="Open filters"><Filter size={18} /></button></div></header>
+    <AppPageHeader subtitle="History" backTo="/dashboard" backLabel="Back to dashboard" actions={<><button type="button" onClick={() => searchInputRef.current?.focus()} aria-label="Focus search"><Search size={18} /></button><button type="button" onClick={() => setShowFilters((value) => !value)} aria-label="Open filters"><Filter size={18} /></button></>} />
     <section className="history-intro"><p>TRANSACTION LEDGER</p><h1>Every move, <em>accounted for.</em></h1><span>{visible.length} visible {visible.length === 1 ? 'record' : 'records'}</span></section>
     <label className="history-search"><Search size={16} /><input ref={searchInputRef} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search ID, wallet, amount..." /><kbd>Ctrl K</kbd></label>
     <div className="history-filter-row">{filters.map(([value, label]) => <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>{label}</button>)}</div>
     <AnimatePresence>{showFilters && <motion.div className="history-date-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><div className="history-date-title"><span><CalendarDays size={15} /> Date range</span><button onClick={() => setShowFilters(false)} aria-label="Close filters"><X size={14} /></button></div><div className="history-date-row">{dateFilters.map(([value, label]) => <button key={value} className={dateFilter === value ? 'active' : ''} onClick={() => setDateFilter(value)}>{label}</button>)}</div></motion.div>}</AnimatePresence>
     {loading ? <div className="history-state"><span className="history-spinner" />Loading ledger...</div> : error ? <div className="history-state error-state">{error}<button onClick={load}>Retry</button></div> : visible.length ? <section className="history-list">{visible.map((item, index) => <HistoryCard key={item.key} item={item} index={index} onClick={() => setSelected(item)} />)}</section> : <div className="history-state"><HistoryIcon size={24} /><strong>No matching activity</strong><span>Completed and pending wallet movements will appear here.</span></div>}
-    <nav className="bottom-navigation history-nav"><Link to="/dashboard"><Home size={19} /><small>Home</small></Link><Link to="/investment"><TrendingUp size={19} /><small>Invest</small></Link><Link to="/wallet"><WalletCards size={19} /><small>Wallet</small></Link><Link className="active" to="/transactions"><HistoryIcon size={19} /><small>History</small></Link><Link to="/profile"><CircleDollarSign size={19} /><small>Profile</small></Link></nav>
     <AnimatePresence>{selected && <TransactionSheet item={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
   </main>
 }

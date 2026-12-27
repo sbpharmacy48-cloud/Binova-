@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import QRCode from 'qrcode'
 import { toast } from 'react-hot-toast'
-import { ArrowLeft, Check, Copy, Gift, Search, Share2, UsersRound } from 'lucide-react'
+import { Check, Copy, Gift, Search, Share2, UsersRound } from 'lucide-react'
+import AppPageHeader from '../../components/common/AppPageHeader'
 import { fetchReferralOverview, subscribeReferral } from '../../services/referral/referrals'
 import './ReferralPage.css'
 
@@ -53,10 +53,10 @@ function ReferralPage() {
   }), [data, filter, search])
 
   const copy = async (value, message) => { await navigator.clipboard?.writeText(value); toast.success(message) }
-  const share = async () => { if (navigator.share) await navigator.share({ title: 'Join Binova', text: 'Join me on Binova', url: referralLink }); else await copy(referralLink, 'Referral link copied') }
+  const share = async () => { if (navigator.share) await navigator.share({ title: 'Join Veltrix', text: 'Join me on Veltrix', url: referralLink }); else await copy(referralLink, 'Referral link copied') }
 
   return <main className="referral-shell">
-    <header className="referral-header"><Link to="/dashboard" aria-label="Back to dashboard"><ArrowLeft size={19} /></Link><div><span>BINOVA</span><small>Referral center</small></div><Gift size={19} /></header>
+    <AppPageHeader subtitle="Referral" backTo="/dashboard" backLabel="Back to dashboard" actions={<span className="app-page-header__static-action" aria-hidden="true"><Gift /></span>} />
     <section className="referral-hero"><p className="referral-overline">GROW TOGETHER</p><h1>Share the upside.</h1><p>Earn a $1 reward when a friend completes their first deposit.</p></section>
     <section className="referral-stats">{[['Total earnings', `$${Number(data?.total_earnings || 0).toFixed(2)}`, 'gold'], ['Referred users', data?.total_referred || 0, 'blue'], ['Pending rewards', data?.pending_rewards || 0, 'violet'], ['Rewarded users', data?.rewarded_users || 0, 'mint']].map(([label, value, tone]) => <article key={label}><span className={`referral-stat-icon ${tone}`}>{tone === 'blue' ? <UsersRound size={16} /> : <Gift size={16} />}</span><small>{label}</small><strong>{loading ? '...' : value}</strong></article>)}</section>
     <section className="referral-link-card"><div><p className="referral-overline">YOUR INVITE</p><h2>Bring your circle</h2><p>One reward per referred user, after their first completed deposit.</p></div><div className="referral-code-row"><strong>{data?.code || 'Loading...'}</strong><button onClick={() => copy(data?.code || '', 'Referral code copied')} aria-label="Copy referral code"><Copy size={16} /></button></div><div className="referral-url-row"><span>{referralLink || 'Preparing link...'}</span><button onClick={() => copy(referralLink, 'Referral link copied')} aria-label="Copy referral link"><Copy size={16} /></button></div><div className="referral-actions"><button onClick={share}><Share2 size={16} /> Share link</button>{qrCode && <img src={qrCode} alt="Referral QR code" />}</div></section>

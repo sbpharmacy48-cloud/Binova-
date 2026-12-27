@@ -21,6 +21,7 @@ import {
   WalletMinimal,
   X,
 } from 'lucide-react'
+import AppPageHeader from '../../components/common/AppPageHeader'
 import { fetchDepositHistory, fetchDepositNotificationCount, fetchDepositWallet, getDepositSession, submitDeposit, subscribeDeposit, uploadDepositProof } from '../../services/wallet/deposit'
 import { fetchCurrentWallet } from '../../services/wallet/wallet'
 import { supabase } from '../../services/supabase/client'
@@ -41,10 +42,6 @@ const navItems = [
 
 function formatDate(date) {
   return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(date))
-}
-
-function DepositBrand() {
-  return <div className="deposit-brand"><img src="/binova-mark.svg" alt="BINOVA logo" /><div><strong>BINOVA</strong><span>Invest today. Build a brighter tomorrow.</span></div></div>
 }
 
 function StatusPill({ status }) {
@@ -166,8 +163,8 @@ function DepositPage() {
   }
 
   return <main className="deposit-shell">
-    <header className="deposit-navbar"><button className="deposit-back" onClick={() => navigate(-1)} aria-label="Go back"><ArrowLeft size={20} /></button><DepositBrand /><button className="deposit-notification" onClick={() => navigate('/notifications')} aria-label="Notifications"><Bell size={19} />{unreadCount > 0 && <i>{unreadCount}</i>}</button></header>
-    <section className="deposit-intro page-enter"><p className="deposit-overline">FUND YOUR JOURNEY</p><h1>Deposit <em>funds.</em></h1><p>Securely add USDT to your Binova wallet and keep your portfolio moving.</p></section>
+    <AppPageHeader subtitle="Deposit" onBack={() => navigate(-1)} actions={<button type="button" onClick={() => navigate('/notifications')} aria-label="Notifications"><Bell size={19} />{unreadCount > 0 && <i>{unreadCount}</i>}</button>} />
+    <section className="deposit-intro page-enter"><p className="deposit-overline">FUND YOUR JOURNEY</p><h1>Deposit <em>funds.</em></h1><p>Securely add USDT to your Veltrix wallet and keep your portfolio moving.</p></section>
     <section className="available-balance"><div className="balance-glow" /><div className="balance-label"><WalletCards size={18} /><span>Available balance</span><small>USDT</small></div><strong>${Number(currentWallet?.main_balance || 0).toFixed(2)}</strong><span className="balance-sub">≈ {Number(currentWallet?.main_balance || 0).toFixed(2)} USDT</span><div className="balance-chart"><i /><i /><i /><i /><i /><i /><i /></div></section>
     {pageError && <div className="deposit-inline-error"><AlertTriangle size={16} />{pageError}</div>}
     <section className="deposit-card network-card"><div className="step-heading"><span>1</span><div><h2>Select network</h2><p>Choose the network you will use for transfer.</p></div></div><div className="selected-network"><span className="usdt-icon">₮</span><div><strong>USDT (BEP20)</strong><span>Binance Smart Chain</span></div><span className="selected-check"><Check size={14} /></span><span className="network-chip">BEP20 (BSC)</span></div><div className="network-warning"><AlertTriangle size={15} /><span>Only send USDT using the BEP20 network.</span></div></section>

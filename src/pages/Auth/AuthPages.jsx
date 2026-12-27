@@ -20,7 +20,7 @@ const emailSchema = z.object({ email: z.string().email('Enter a valid email addr
 const passwordSchema = z.object({ password: z.string().min(8, 'Use at least 8 characters'), confirmPassword: z.string() }).refine((data) => data.password === data.confirmPassword, { path: ['confirmPassword'], message: 'Passwords do not match' })
 
 function Brand() {
-  return <Link to="/" className="auth-brand"><span className="auth-logo">B</span><span><strong>Binova</strong><small>Invest Today&nbsp; Build A Brighter Tomorrow</small></span></Link>
+  return <Link to="/" className="auth-brand"><img className="auth-logo-image" src="/veltrix-mark.svg" alt="" /><span><strong>Veltrix</strong><small>Invest with intention</small></span></Link>
 }
 
 function AuthTop({ back = true }) {
@@ -83,7 +83,7 @@ export function OAuthCallbackPage() {
     }
   }, [navigate])
 
-  return <div className="auth-page compact"><div className="auth-heading"><h1>Completing <strong>sign in</strong></h1><p>{error || 'Securing your Binova session...'}</p>{error && <Link className="back-link" to="/login">Back to sign in</Link>}</div></div>
+  return <div className="auth-page compact"><div className="auth-heading"><h1>Completing <strong>sign in</strong></h1><p>{error || 'Securing your Veltrix session...'}</p>{error && <Link className="back-link" to="/login">Back to sign in</Link>}</div></div>
 }
 
 function AuthButton({ children, loading }) {
@@ -107,7 +107,7 @@ export function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '', rememberMe: true } })
-  const submit = async (values) => { setLoading(true); setError(''); try { const { error: authError } = await signIn(values); if (authError) setError(authError.message); else { console.log('[Auth] Session after login', await supabase?.auth.getSession()); await ensureUserAccount(); await loadUserAccount(); const { isAdmin } = await getAdminAccess(); toast.success('Welcome back to Binova'); navigate(isAdmin ? '/admin' : '/dashboard') } } catch (caught) { setError(caught.message); toast.error(caught.message || 'Unable to sign in') } finally { setLoading(false) } }
+  const submit = async (values) => { setLoading(true); setError(''); try { const { error: authError } = await signIn(values); if (authError) setError(authError.message); else { console.log('[Auth] Session after login', await supabase?.auth.getSession()); await ensureUserAccount(); await loadUserAccount(); const { isAdmin } = await getAdminAccess(); toast.success('Welcome back to Veltrix'); navigate(isAdmin ? '/admin' : '/dashboard') } } catch (caught) { setError(caught.message); toast.error(caught.message || 'Unable to sign in') } finally { setLoading(false) } }
   return <AuthFrame title={<>Welcome <strong>Back</strong></>} subtitle="Log in to your account and continue your investment journey."><form className="auth-form" onSubmit={handleSubmit(submit)}><Field label="Email Address" icon={Mail} placeholder="Enter your email" autoComplete="email" error={errors.email} {...register('email')} /><Field label="Password" icon={LockKeyhole} type="password" placeholder="Enter your password" autoComplete="current-password" error={errors.password} {...register('password')} /><div className="form-options"><label className="check-label"><input type="checkbox" {...register('rememberMe')} /> <span>Remember me</span></label><Link to="/forgot-password">Forgot password?</Link></div>{error && <AuthMessage type="error">{error}</AuthMessage>}<AuthButton loading={loading}>Sign in</AuthButton></form><SocialButtons /><p className="auth-switch">Don&apos;t have an account? <Link to="/register">Sign up</Link></p><AuthFooter /></AuthFrame>
 }
 
@@ -130,7 +130,7 @@ export function ResetPasswordPage() {
   const navigate = useNavigate(); const [saved, setSaved] = useState(false); const [loading, setLoading] = useState(false); const [error, setError] = useState('')
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(passwordSchema) })
   const submit = async ({ password }) => { setLoading(true); try { const { error: authError } = await updatePassword(password); if (authError) setError(authError.message); else { setSaved(true); toast.success('Password updated successfully'); window.setTimeout(() => navigate('/login'), 900) } } catch (caught) { setError(caught.message); toast.error(caught.message || 'Unable to update password') } finally { setLoading(false) } }
-  return <AuthFrame illustration="lock" asset="/signin.png" title={<>Set a new <strong>Password</strong></>} subtitle="Choose a strong password to keep your Binova account secure."><form className="auth-form" onSubmit={handleSubmit(submit)}><Field label="New Password" icon={LockKeyhole} type="password" placeholder="Enter new password" error={errors.password} {...register('password')} /><Field label="Confirm Password" icon={LockKeyhole} type="password" placeholder="Confirm new password" error={errors.confirmPassword} {...register('confirmPassword')} />{saved && <AuthMessage>Password updated successfully.</AuthMessage>}{error && <AuthMessage type="error">{error}</AuthMessage>}<AuthButton loading={loading}>Save password</AuthButton></form><button className="back-link back-button" type="button" onClick={() => navigate('/login')}><ArrowLeft size={15} /> Back to sign in</button></AuthFrame>
+  return <AuthFrame illustration="lock" asset="/signin.png" title={<>Set a new <strong>Password</strong></>} subtitle="Choose a strong password to keep your Veltrix account secure."><form className="auth-form" onSubmit={handleSubmit(submit)}><Field label="New Password" icon={LockKeyhole} type="password" placeholder="Enter new password" error={errors.password} {...register('password')} /><Field label="Confirm Password" icon={LockKeyhole} type="password" placeholder="Confirm new password" error={errors.confirmPassword} {...register('confirmPassword')} />{saved && <AuthMessage>Password updated successfully.</AuthMessage>}{error && <AuthMessage type="error">{error}</AuthMessage>}<AuthButton loading={loading}>Save password</AuthButton></form><button className="back-link back-button" type="button" onClick={() => navigate('/login')}><ArrowLeft size={15} /> Back to sign in</button></AuthFrame>
 }
 
 export function VerifyEmailPage() {

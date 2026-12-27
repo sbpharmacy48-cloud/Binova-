@@ -87,16 +87,19 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
-      <Route path="/dashboard" element={<RequireAuth><DashboardPage /></RequireAuth>} />
-      <Route path="/investment" element={<RequireAuth><InvestmentPage /></RequireAuth>} />
-      <Route path="/deposit" element={<RequireAuth><DepositPage /></RequireAuth>} />
-      <Route path="/wallet" element={<RequireAuth><WalletPage /></RequireAuth>} />
-      <Route path="/referral" element={<RequireAuth><ReferralPage /></RequireAuth>} />
-      <Route path="/withdraw" element={<RequireAuth><WithdrawPage /></RequireAuth>} />
-      <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
-      <Route path="/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
-      <Route path="/transactions" element={<RequireAuth><HistoryPage /></RequireAuth>} />
       <Route path="/admin" element={<RequireAuth><RequireAdmin><AdminPage /></RequireAdmin></RequireAuth>} />
+      <Route element={<RequireAuth><MobileLayout /></RequireAuth>}>
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/investment" element={<InvestmentPage />} />
+        <Route path="/deposit" element={<DepositPage />} />
+        <Route path="/wallet" element={<WalletPage />} />
+        <Route path="/referral" element={<ReferralPage />} />
+        <Route path="/withdraw" element={<WithdrawPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
+        <Route path="/transactions" element={<HistoryPage />} />
+        {Object.keys(pages).filter((page) => page !== 'dashboard' && page !== 'investment' && page !== 'deposit' && page !== 'wallet' && page !== 'referral' && page !== 'withdraw' && page !== 'profile' && page !== 'notifications').map((page) => <Route key={page} path={`/${page}`} element={<Placeholder page={page} />} />)}
+      </Route>
       <Route element={<AuthLayout />}>
         <Route path="/auth/callback" element={<OAuthCallbackPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -106,9 +109,6 @@ export function AppRoutes() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/verify-otp" element={<VerifyOtpPage />} />
-      </Route>
-      <Route element={<MobileLayout />}>
-        {Object.keys(pages).filter((page) => page !== 'dashboard' && page !== 'investment' && page !== 'deposit' && page !== 'wallet' && page !== 'referral' && page !== 'withdraw' && page !== 'profile' && page !== 'notifications').map((page) => <Route key={page} path={`/${page}`} element={<RequireAuth><Placeholder page={page} /></RequireAuth>} />)}
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>

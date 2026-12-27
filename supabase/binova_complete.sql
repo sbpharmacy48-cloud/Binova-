@@ -70,6 +70,9 @@ create table if not exists public.wallets (
   total_deposit numeric(28, 8) not null default 0 check (total_deposit >= 0),
   total_withdrawal numeric(28, 8) not null default 0 check (total_withdrawal >= 0),
   total_profit numeric(28, 8) not null default 0 check (total_profit >= 0),
+  total_invested numeric(28, 8) not null default 0 check (total_invested >= 0),
+  active_investment numeric(28, 8) not null default 0 check (active_investment >= 0),
+  pending_profit numeric(28, 8) not null default 0 check (pending_profit >= 0),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -83,6 +86,9 @@ create table if not exists public.user_settings (
   email_notifications boolean not null default true,
   push_notifications boolean not null default true,
   marketing_notifications boolean not null default false,
+  onboarding_status text not null default 'pending' check (onboarding_status in ('pending', 'skipped', 'completed')),
+  onboarding_completed_at timestamptz,
+  onboarding_updated_at timestamptz not null default now(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -148,7 +154,7 @@ create table if not exists public.investment_plans (
   slug citext not null unique,
   name text not null,
   minimum_deposit numeric(28, 8) not null check (minimum_deposit > 0),
-  maximum_deposit numeric(28, 8) not null check (maximum_deposit >= minimum_deposit),
+  maximum_deposit numeric(28, 8) not null check (maximum_deposit > minimum_deposit),
   duration_days integer not null check (duration_days > 0),
   daily_profit_percentage numeric(8, 5) not null check (daily_profit_percentage >= 0),
   estimated_return numeric(12, 4),
@@ -171,13 +177,20 @@ create table if not exists public.user_investments (
   plan_id uuid not null references public.investment_plans(id) on delete restrict,
   amount numeric(28, 8) not null check (amount > 0),
   expected_return numeric(28, 8) check (expected_return is null or expected_return >= 0),
+  daily_profit_percentage numeric(8, 5) not null check (daily_profit_percentage >= 0),
   current_profit numeric(28, 8) not null default 0 check (current_profit >= 0),
+  pending_profit numeric(28, 8) not null default 0 check (pending_profit >= 0),
+  last_profit_at timestamptz not null default now(),
   start_date timestamptz not null default now(),
   end_date timestamptz,
+  matured_at timestamptz,
+  payout_amount numeric(28, 8) check (payout_amount is null or payout_amount >= 0),
+  payout_transaction_id uuid,
   status public.record_status not null default 'pending',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  constraint user_investments_dates check (end_date is null or end_date > start_date)
+  constraint user_investments_dates check (end_date is null or end_date > start_date),
+  constraint user_investments_exact_seven_days check (status not in ('active', 'pending', 'processing') or end_date = start_date + interval '7 days')
 );
 
 create table if not exists public.transactions (
@@ -624,29 +637,89 @@ end $$;
 -- Seed investment plans
 -- -----------------------------------------------------------------------------
 
+do $$
+begin
+  if exists (
+    select 1 from public.investment_plans where slug = 'sovereign'
+  ) and not exists (
+    select 1 from public.investment_plans where slug = 'ultimate'
+  ) then
+    update public.investment_plans
+    set slug = 'ultimate',
+        name = 'Ultimate',
+        updated_at = now()
+    where slug = 'sovereign';
+  end if;
+end
+$$;
+
 insert into public.investment_plans (slug, name, minimum_deposit, maximum_deposit, duration_days, daily_profit_percentage, estimated_return, return_label, risk_level, color, badge, display_order, icon, description)
 values
-  ('starter', 'Starter', 10, 100, 50, 0.50000, null, 'Configured by admin', 'low', '#C2CEDD', null, 1, 'circle-dollar-sign', 'A measured entry point for new investors.'),
-  ('explorer', 'Explorer', 101, 500, 50, 0.60000, null, 'Configured by admin', 'balanced', '#43D3BB', 'Recommended', 2, 'trending-up', 'A balanced plan for steady participation.'),
-  ('growth', 'Growth', 501, 1000, 50, 0.70000, null, 'Configured by admin', 'measured', '#6DA7FF', null, 3, 'bar-chart-3', 'A structured plan for growing allocations.'),
-  ('professional', 'Professional', 1001, 2000, 35, 0.80000, null, 'Configured by admin', 'considered', '#B08CFF', null, 4, 'wallet-cards', 'A focused plan for experienced investors.'),
-  ('advanced', 'Advanced', 2001, 3000, 35, 0.90000, null, 'Configured by admin', 'considered', '#7C9CFF', null, 5, 'layers-3', 'A broader allocation with a defined horizon.'),
-  ('premium', 'Premium', 3001, 4000, 35, 1.00000, null, 'Configured by admin', 'advanced', '#D5A6FF', null, 6, 'gem', 'A premium allocation for longer-term planning.'),
-  ('elite', 'Elite', 4001, 4500, 35, 1.10000, null, 'Configured by admin', 'advanced', '#F3BA2F', 'Featured', 7, 'sparkles', 'An elevated plan with enhanced account attention.'),
-  ('sovereign', 'Sovereign', 4501, 5000, 35, 1.20000, null, 'Configured by admin', 'advanced', '#F8D979', 'Top allocation', 8, 'crown', 'The highest allocation tier available on Binova.')
+  ('starter', 'Starter', 150, 500, 7, 3.00000, 100.0000, '100% profit target', 'low', '#C2CEDD', null, 1, 'circle-dollar-sign', 'A measured entry point for new investors.'),
+  ('explorer', 'Explorer', 500, 1000, 7, 4.00000, 100.0000, '100% profit target', 'balanced', '#43D3BB', 'Recommended', 2, 'trending-up', 'A balanced plan for steady participation.'),
+  ('advanced', 'Advanced', 1000, 2000, 7, 6.00000, 100.0000, '100% profit target', 'considered', '#7C9CFF', null, 3, 'bar-chart-3', 'A broader allocation with a defined horizon.'),
+  ('professional', 'Professional', 2000, 3000, 7, 6.00000, 100.0000, '100% profit target', 'considered', '#B08CFF', null, 4, 'wallet-cards', 'A focused plan for experienced investors.'),
+  ('premium', 'Premium', 3000, 4000, 7, 6.00000, 100.0000, '100% profit target', 'advanced', '#D5A6FF', null, 5, 'gem', 'A premium allocation for longer-term planning.'),
+  ('elite', 'Elite', 4000, 4500, 7, 6.00000, 100.0000, '100% profit target', 'advanced', '#F3BA2F', 'Featured', 6, 'sparkles', 'An elevated plan with enhanced account attention.'),
+  ('ultimate', 'Ultimate', 4500, 5000, 7, 6.00000, 100.0000, '100% profit target', 'advanced', '#F8D979', 'Top allocation', 7, 'crown', 'The highest allocation tier with a defined seven-day horizon.')
 on conflict (slug) do update set
   name = excluded.name,
   minimum_deposit = excluded.minimum_deposit,
   maximum_deposit = excluded.maximum_deposit,
   duration_days = excluded.duration_days,
   daily_profit_percentage = excluded.daily_profit_percentage,
+  estimated_return = excluded.estimated_return,
+  return_label = excluded.return_label,
   risk_level = excluded.risk_level,
   color = excluded.color,
   badge = excluded.badge,
   display_order = excluded.display_order,
   icon = excluded.icon,
   description = excluded.description,
+  status = 'active',
   updated_at = now();
+
+update public.investment_plans
+set status = 'inactive',
+    updated_at = now()
+where status = 'active'
+  and slug not in (
+    'starter', 'explorer', 'advanced', 'professional',
+    'premium', 'elite', 'ultimate'
+  );
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'investment_plans_always_seven_days'
+      and conrelid = 'public.investment_plans'::regclass
+  ) then
+    alter table public.investment_plans
+      add constraint investment_plans_always_seven_days
+      check (duration_days = 7);
+  end if;
+
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'investment_plans_active_ranges_nonoverlap'
+      and conrelid = 'public.investment_plans'::regclass
+  ) then
+    alter table public.investment_plans
+      add constraint investment_plans_active_ranges_nonoverlap
+      exclude using gist (
+        (numrange(minimum_deposit, maximum_deposit, '[)')) with &&
+      )
+      where (status = 'active');
+  end if;
+end
+$$;
+
+create unique index if not exists investment_plans_active_display_order_unique
+  on public.investment_plans (display_order)
+  where status = 'active';
 
 -- -----------------------------------------------------------------------------
 -- Views
@@ -975,6 +1048,110 @@ drop policy if exists market_assets_admin_write on public.market_assets;
 create policy market_assets_admin_write on public.market_assets for all to authenticated using (public.is_admin()) with check (public.is_admin());
 grant select, insert, update, delete on public.market_assets to authenticated;
 
+drop policy if exists user_insert_own on public.user_investments;
+drop policy if exists user_update_own on public.user_investments;
+revoke insert, update, delete on public.user_investments from public, anon, authenticated;
+grant select on public.user_investments to authenticated;
+
+alter table public.wallet_history
+  add column if not exists investment_id uuid references public.user_investments(id) on delete set null;
+
+create table if not exists public.investment_profit_credits (
+  id uuid primary key default gen_random_uuid(),
+  investment_id uuid not null references public.user_investments(id) on delete restrict,
+  user_id uuid not null references auth.users(id) on delete restrict,
+  wallet_id uuid not null references public.wallets(id) on delete restrict,
+  period_start timestamptz not null,
+  period_end timestamptz not null,
+  amount numeric(28, 8) not null check (amount > 0),
+  created_at timestamptz not null default now(),
+  constraint investment_profit_credit_period check (period_end > period_start),
+  constraint investment_profit_credit_once unique (investment_id, period_start)
+);
+
+alter table public.investment_profit_credits enable row level security;
+drop policy if exists investment_profit_credits_select_own on public.investment_profit_credits;
+create policy investment_profit_credits_select_own on public.investment_profit_credits for select to authenticated using (user_id = auth.uid() or public.is_admin());
+revoke insert, update, delete on public.investment_profit_credits from public, anon, authenticated;
+grant select on public.investment_profit_credits to authenticated;
+
+create table if not exists public.investment_maturity_payouts (
+  id uuid primary key default gen_random_uuid(),
+  investment_id uuid not null unique references public.user_investments(id) on delete restrict,
+  user_id uuid not null references auth.users(id) on delete restrict,
+  wallet_id uuid not null references public.wallets(id) on delete restrict,
+  principal_amount numeric(28, 8) not null default 0 check (principal_amount >= 0),
+  expected_profit numeric(28, 8) not null default 0 check (expected_profit >= 0),
+  already_credited_profit numeric(28, 8) not null default 0 check (already_credited_profit >= 0),
+  remaining_profit_payout numeric(28, 8) not null default 0 check (remaining_profit_payout >= 0),
+  total_payout numeric(28, 8) not null default 0 check (total_payout >= 0),
+  matured_at timestamptz not null default now(),
+  transaction_id uuid references public.transactions(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_investment_maturity_payouts_user_created on public.investment_maturity_payouts(user_id, created_at desc);
+create index if not exists idx_user_investments_active_maturity on public.user_investments(end_date, id) where status = 'active';
+create unique index if not exists idx_investment_maturity_tx_once on public.transactions(reference_id) where type = 'profit' and metadata->>'event' = 'maturity_payout' and reference_id is not null;
+
+alter table public.investment_maturity_payouts enable row level security;
+drop policy if exists investment_maturity_payouts_select_own on public.investment_maturity_payouts;
+create policy investment_maturity_payouts_select_own on public.investment_maturity_payouts for select to authenticated using (user_id = auth.uid() or public.is_admin());
+revoke insert, update, delete on public.investment_maturity_payouts from public, anon, authenticated;
+grant select on public.investment_maturity_payouts to authenticated;
+
+create or replace function public.calculate_investment_maturity(
+  p_amount numeric,
+  p_estimated_return numeric,
+  p_daily_profit_percentage numeric,
+  p_duration_days integer default 7
+)
+returns table (
+  duration_days integer,
+  profit_amount numeric(28, 8),
+  total_payout numeric(28, 8)
+)
+language plpgsql
+immutable
+set search_path = public
+as $$
+declare
+  v_duration constant integer := 7;
+  v_profit numeric(28, 8);
+begin
+  if p_amount is null or p_amount <= 0 then raise exception 'Investment amount must be greater than zero'; end if;
+  if p_estimated_return is not null then
+    if p_estimated_return < 0 then raise exception 'Configured estimated_return cannot be negative'; end if;
+    v_profit := round(p_amount * p_estimated_return / 100, 8);
+  else
+    if p_daily_profit_percentage is null or p_daily_profit_percentage < 0 then raise exception 'Configured daily_profit_percentage cannot be negative'; end if;
+    v_profit := round(p_amount * p_daily_profit_percentage * v_duration / 100, 8);
+  end if;
+  return query select v_duration, v_profit, round(p_amount + v_profit, 8);
+end;
+$$;
+revoke all on function public.calculate_investment_maturity(numeric, numeric, numeric, integer) from public, anon, authenticated;
+
+create or replace function public.enforce_seven_day_investment_maturity()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if new.start_date is null then new.start_date := now(); end if;
+  if tg_op = 'INSERT' or new.status in ('active', 'pending', 'processing') then
+    new.end_date := new.start_date + interval '7 days';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.enforce_seven_day_investment_maturity() from public, anon, authenticated;
+drop trigger if exists trg_enforce_seven_day_investment_maturity on public.user_investments;
+create trigger trg_enforce_seven_day_investment_maturity
+  before insert or update of start_date, end_date, status
+  on public.user_investments
+  for each row execute function public.enforce_seven_day_investment_maturity();
+
 create or replace function public.activate_investment(p_plan_id uuid, p_amount numeric)
 returns uuid
 language plpgsql
@@ -984,29 +1161,229 @@ as $$
 declare
   plan_row public.investment_plans%rowtype;
   wallet_row public.wallets%rowtype;
+  v_calc record;
+  v_started_at timestamptz := now();
+  v_maturity_at timestamptz;
   investment_id uuid;
-  expected numeric;
 begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
   select * into plan_row from public.investment_plans where id = p_plan_id and status = 'active';
   if not found then raise exception 'Investment plan is not active'; end if;
-  if p_amount < plan_row.minimum_deposit or p_amount > plan_row.maximum_deposit then raise exception 'Amount is outside the plan range'; end if;
+  if p_amount is null
+    or p_amount < plan_row.minimum_deposit
+    or p_amount > plan_row.maximum_deposit
+    or (
+      p_amount = plan_row.maximum_deposit
+      and exists (
+        select 1
+        from public.investment_plans as next_plan
+        where next_plan.status = 'active'
+          and next_plan.id <> plan_row.id
+          and next_plan.minimum_deposit = p_amount
+      )
+    )
+  then
+    raise exception 'Amount is outside the plan range';
+  end if;
+  select * into v_calc
+  from public.calculate_investment_maturity(
+    p_amount,
+    plan_row.estimated_return,
+    plan_row.daily_profit_percentage,
+    7
+  );
+  v_maturity_at := v_started_at + make_interval(days => v_calc.duration_days);
   select * into wallet_row from public.wallets where user_id = auth.uid() for update;
+  if not found then raise exception 'Wallet not found'; end if;
   if wallet_row.main_balance < p_amount then raise exception 'Insufficient available balance'; end if;
-  expected := case when plan_row.estimated_return is not null then p_amount * plan_row.estimated_return / 100 else p_amount * plan_row.daily_profit_percentage * plan_row.duration_days / 100 end;
-  update public.wallets set main_balance = main_balance - p_amount, locked_balance = locked_balance + p_amount, updated_at = now() where id = wallet_row.id;
-  insert into public.user_investments (user_id, plan_id, amount, expected_return, start_date, end_date, status)
-  values (auth.uid(), p_plan_id, p_amount, expected, now(), now() + make_interval(days => plan_row.duration_days), 'active')
+  update public.wallets
+  set main_balance = main_balance - p_amount,
+      locked_balance = locked_balance + p_amount,
+      total_invested = total_invested + p_amount,
+      active_investment = active_investment + p_amount,
+      updated_at = now()
+  where id = wallet_row.id;
+  insert into public.user_investments (user_id, plan_id, amount, expected_return, daily_profit_percentage, start_date, end_date, last_profit_at, status)
+  values (auth.uid(), p_plan_id, p_amount, v_calc.profit_amount, plan_row.daily_profit_percentage, v_started_at, v_maturity_at, v_started_at, 'active')
   returning id into investment_id;
-  insert into public.transactions (user_id, type, amount, currency, reference_id, balance_before, balance_after, description)
-  values (auth.uid(), 'investment', p_amount, 'USD', investment_id, wallet_row.main_balance, wallet_row.main_balance - p_amount, 'Investment activated');
-  perform public.create_notification(auth.uid(), 'investment', 'Investment activated', format('%s investment plan is now active.', plan_row.name), '/investment');
-  perform public.log_activity(auth.uid(), 'investment', 'Investment activated', 'user_investment', investment_id);
+  insert into public.transactions (user_id, type, amount, currency, reference_id, balance_before, balance_after, description, metadata)
+  values (
+    auth.uid(), 'investment', p_amount, 'USDT', investment_id,
+    wallet_row.main_balance, wallet_row.main_balance - p_amount, 'Investment activated',
+    jsonb_build_object(
+      'investment_id', investment_id,
+      'plan_id', plan_row.id,
+      'plan_name', plan_row.name,
+      'duration_days', v_calc.duration_days,
+      'start_date', v_started_at,
+      'end_date', v_maturity_at,
+      'expected_profit', v_calc.profit_amount,
+      'expected_total_payout', v_calc.total_payout,
+      'status', 'active'
+    )
+  );
+  insert into public.wallet_history (user_id, wallet_id, investment_id, type, amount, balance_before, balance_after, description)
+  values (auth.uid(), wallet_row.id, investment_id, 'investment', p_amount, wallet_row.main_balance, wallet_row.main_balance - p_amount, 'Investment activated');
+  perform public.create_notification(auth.uid(), 'investment', 'Investment activated', format('%s investment plan is now active and matures in 7 days.', plan_row.name), '/investment');
+  perform public.log_activity(auth.uid(), 'investment', 'Investment activated', 'user_investment', investment_id, jsonb_build_object('plan_id', plan_row.id, 'duration_days', v_calc.duration_days, 'maturity_at', v_maturity_at, 'expected_profit', v_calc.profit_amount, 'expected_total_payout', v_calc.total_payout));
   return investment_id;
 end;
 $$;
 
 grant execute on function public.activate_investment(uuid, numeric) to authenticated;
+
+create or replace function public.settle_matured_investment(p_investment_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  investment_row record;
+  wallet_row public.wallets%rowtype;
+  v_calc record;
+  v_expected_profit numeric(28, 8);
+  v_already_credited_profit numeric(28, 8);
+  v_principal_already_returned boolean;
+  v_principal_to_return numeric(28, 8);
+  v_remaining_profit numeric(28, 8);
+  v_total_payout numeric(28, 8);
+  v_payout_id uuid;
+  v_transaction_id uuid;
+  v_matured_at timestamptz := now();
+begin
+  select ui.id, ui.user_id, ui.plan_id, ui.amount, ui.expected_return,
+         ui.current_profit, ui.daily_profit_percentage, ui.start_date,
+         ui.end_date, ui.status,
+         ip.name as plan_name,
+         ip.estimated_return as plan_estimated_return,
+         ip.daily_profit_percentage as plan_daily_profit_percentage
+  into investment_row
+  from public.user_investments as ui
+  join public.investment_plans as ip on ip.id = ui.plan_id
+  where ui.id = p_investment_id and ui.status = 'active'
+  for update of ui skip locked;
+  if not found then return false; end if;
+  if investment_row.end_date is null or investment_row.end_date > v_matured_at then return false; end if;
+  select * into v_calc
+  from public.calculate_investment_maturity(
+    investment_row.amount,
+    investment_row.plan_estimated_return,
+    coalesce(investment_row.daily_profit_percentage, investment_row.plan_daily_profit_percentage),
+    7
+  );
+  v_expected_profit := coalesce(investment_row.expected_return, v_calc.profit_amount);
+  v_already_credited_profit := greatest(
+    coalesce(investment_row.current_profit, 0),
+    coalesce((select sum(ipc.amount) from public.investment_profit_credits as ipc where ipc.investment_id = investment_row.id), 0)
+  );
+  v_principal_already_returned := exists (
+    select 1 from public.wallet_history as wh
+    where wh.investment_id = investment_row.id and wh.type = 'adjustment' and wh.description = 'Investment principal returned'
+  );
+  v_principal_to_return := case when v_principal_already_returned then 0 else investment_row.amount end;
+  v_remaining_profit := round(greatest(v_expected_profit - v_already_credited_profit, 0), 8);
+  v_total_payout := round(v_principal_to_return + v_remaining_profit, 8);
+  select * into wallet_row from public.wallets as w where w.user_id = investment_row.user_id for update;
+  if not found then raise exception 'Wallet not found for investment %', investment_row.id; end if;
+  insert into public.investment_maturity_payouts (
+    investment_id, user_id, wallet_id, principal_amount, expected_profit,
+    already_credited_profit, remaining_profit_payout, total_payout, matured_at
+  ) values (
+    investment_row.id, investment_row.user_id, wallet_row.id, v_principal_to_return, v_expected_profit,
+    v_already_credited_profit, v_remaining_profit, v_total_payout, v_matured_at
+  )
+  on conflict (investment_id) do nothing
+  returning id into v_payout_id;
+  if v_payout_id is null then
+    update public.user_investments set status = 'completed', matured_at = coalesce(matured_at, v_matured_at), updated_at = now() where id = investment_row.id and status = 'active';
+    return false;
+  end if;
+  if v_total_payout > 0 then
+    update public.wallets as w
+    set main_balance = w.main_balance + v_total_payout,
+        total_profit = w.total_profit + v_remaining_profit,
+        locked_balance = greatest(0, w.locked_balance - v_principal_to_return),
+        active_investment = greatest(0, w.active_investment - v_principal_to_return),
+        updated_at = now()
+    where w.id = wallet_row.id;
+    insert into public.transactions (user_id, type, amount, currency, reference_id, balance_before, balance_after, description, metadata)
+    values (
+      investment_row.user_id, 'profit', v_total_payout, 'USDT', investment_row.id,
+      wallet_row.main_balance, wallet_row.main_balance + v_total_payout, 'Investment maturity payout',
+      jsonb_build_object(
+        'event', 'maturity_payout', 'payout_id', v_payout_id, 'investment_id', investment_row.id,
+        'plan_name', investment_row.plan_name, 'duration_days', 7, 'start_date', investment_row.start_date,
+        'end_date', investment_row.end_date, 'principal_amount', v_principal_to_return,
+        'profit_amount', v_remaining_profit, 'already_credited_profit', v_already_credited_profit,
+        'total_payout', v_total_payout, 'status', 'completed'
+      )
+    ) returning id into v_transaction_id;
+    insert into public.wallet_history (user_id, wallet_id, investment_id, type, amount, balance_before, balance_after, description)
+    values (investment_row.user_id, wallet_row.id, investment_row.id, 'profit', v_total_payout, wallet_row.main_balance, wallet_row.main_balance + v_total_payout, 'Investment maturity payout');
+    update public.investment_maturity_payouts set transaction_id = v_transaction_id where id = v_payout_id;
+  end if;
+  update public.user_investments as ui
+  set status = 'completed', current_profit = v_already_credited_profit + v_remaining_profit,
+      last_profit_at = ui.end_date, matured_at = v_matured_at, payout_amount = v_total_payout,
+      payout_transaction_id = v_transaction_id, updated_at = now()
+  where ui.id = investment_row.id and ui.status = 'active';
+  perform public.create_notification(investment_row.user_id, 'investment', 'Investment matured', format('Your %s plan matured. %s USDT has been credited to your wallet.', investment_row.plan_name, round(v_total_payout, 2)), '/wallet');
+  perform public.log_activity(investment_row.user_id, 'investment', 'Investment matured', 'user_investment', investment_row.id, jsonb_build_object('payout_id', v_payout_id, 'transaction_id', v_transaction_id, 'principal_amount', v_principal_to_return, 'profit_amount', v_remaining_profit, 'already_credited_profit', v_already_credited_profit, 'total_payout', v_total_payout));
+  return true;
+end;
+$$;
+revoke all on function public.settle_matured_investment(uuid) from public, anon, authenticated;
+
+create or replace function public.process_investment_maturity()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_investment_id uuid;
+  v_settled_count integer := 0;
+begin
+  for v_investment_id in
+    select ui.id from public.user_investments as ui
+    where ui.status = 'active' and ui.end_date is not null and ui.end_date <= now()
+    order by ui.end_date asc, ui.id asc
+  loop
+    begin
+      if public.settle_matured_investment(v_investment_id) then v_settled_count := v_settled_count + 1; end if;
+    exception when others then
+      raise warning 'Failed to settle matured investment %: %', v_investment_id, sqlerrm;
+    end;
+  end loop;
+  return v_settled_count;
+end;
+$$;
+revoke all on function public.process_investment_maturity() from public, anon, authenticated;
+
+create or replace function public.process_investment_profit()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  return public.process_investment_maturity();
+end;
+$$;
+revoke all on function public.process_investment_profit() from public, anon, authenticated;
+
+do $$
+declare existing_job record;
+begin
+  for existing_job in select jobid from cron.job where jobname in ('binova-investment-profit', 'veltrix-investment-maturity') loop
+    perform cron.unschedule(existing_job.jobid);
+  end loop;
+  perform cron.schedule('veltrix-investment-maturity', '*/5 * * * *', 'select public.process_investment_maturity();');
+exception when undefined_table then
+  raise notice 'Enable pg_cron and re-run the schedule block to activate automatic 7-day maturity payouts.';
+end;
+$$;
 
 -- -----------------------------------------------------------------------------
 -- Referral rewards

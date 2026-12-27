@@ -1,1 +1,60 @@
-/* Shared design tokens live in index.css for the foundation pass. */
+:root {
+  --color-evergreen-950: #061A14;
+  --color-evergreen-900: #0A241B;
+  --color-jade-700: #059669;
+  --color-jade-600: #10B981;
+  --color-jade-100: #D1FAE5;
+  --color-canvas: #061A14;
+  --color-surface: #103528;
+  --color-surface-muted: #0A241B;
+  --color-text: #F0FDF4;
+  --color-text-muted: #A7BDB2;
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-success: #10B981;
+  --color-warning: #9b6b20;
+  --color-danger: #c7555f;
+  --color-highlight: #c9a96a;
+  --color-desktop-backdrop: #061A14;
+  --color-night: #061A14;
+  --color-secondary-background: #0A241B;
+  --color-elevated-surface: #103528;
+  --color-mint: #A7F3D0;
+  --color-mint-light: #D1FAE5;
+  --color-glass-base: rgba(255, 255, 255, 0.055);
+  --color-glass-raised: rgba(255, 255, 255, 0.085);
+  --color-glass-border: rgba(255, 255, 255, 0.14);
+  --color-glass-edge: rgba(167, 243, 208, 0.28);
+  --color-glass-light: #A7F3D0;
+  --shadow-glass: 0 16px 40px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.1);
+  --blur-glass: 18px;
+
+  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
+
+  --app-max-width: 430px;
+  --app-gutter: 20px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.24);
+  --motion-fast: 160ms;
+  --motion-standard: 220ms;
+
+  /* Compatibility aliases for existing feature styles. */
+  --bg: var(--color-canvas);
+  --card: var(--color-surface);
+  --card-soft: var(--color-surface-muted);
+  --gold: var(--color-jade-600);
+  --success: var(--color-success);
+  --danger: var(--color-danger);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --brand-primary: var(--color-jade-600);
+  --brand-primary-strong: var(--color-jade-700);
+  --brand-tint: rgba(16, 185, 129, 0.12);
+  --surface: var(--color-surface);
+  --surface-muted: var(--color-surface-muted);
+  --ink: var(--color-text);
+  --ink-muted: var(--color-text-muted);
+  --outline: var(--color-border);
+}

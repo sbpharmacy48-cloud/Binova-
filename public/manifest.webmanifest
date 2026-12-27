@@ -1,13 +1,13 @@
 {
-  "name": "Binova",
-  "short_name": "Binova",
-  "description": "A premium crypto investment experience.",
+  "name": "Veltrix",
+  "short_name": "Veltrix",
+  "description": "A considered crypto investment experience.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#0B0F19",
-  "background_color": "#0B0F19",
+  "theme_color": "#F3F7F4",
+  "background_color": "#F3F7F4",
   "icons": [
-    { "src": "/binova-mark.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/veltrix-mark.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
