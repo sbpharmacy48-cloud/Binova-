@@ -150,6 +150,63 @@ width: min(100%, var(--app-max-width));
   color: #ffffff !important;
 }
 
+.investment-shell .app-page-header__actions .profile-dot {
+  color: #F0FDF4 !important;
+  background: linear-gradient(145deg, #047857, #0A241B) !important;
+  border-color: rgba(167, 243, 208, 0.4) !important;
+}
+
+.investment-shell .available-bottom button,
+.referral-shell .referral-actions > button {
+  min-height: 40px;
+  color: #06251A;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0);
+  border: 1px solid rgba(167, 243, 208, 0.48);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.16), inset 0 1px rgba(255, 255, 255, 0.46);
+}
+
+.investment-shell .filter-row button.active,
+.referral-shell .referral-filters button.selected {
+  color: #06251A;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0);
+  border-color: rgba(167, 243, 208, 0.48);
+  box-shadow: 0 5px 14px rgba(16, 185, 129, 0.16), inset 0 1px rgba(255, 255, 255, 0.42);
+}
+
+.investment-shell .plan-icon.starter,
+.investment-shell .plan-icon.gold,
+.investment-shell .plan-icon.vip,
+.referral-shell .referral-stat-icon.gold {
+  color: #06251A;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0);
+  border: 1px solid rgba(167, 243, 208, 0.48);
+  box-shadow: 0 5px 14px rgba(16, 185, 129, 0.15), inset 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.investment-shell .plan-icon.silver {
+  color: #F8FAFC;
+  background: linear-gradient(145deg, #64748B, #334155);
+  border: 1px solid rgba(226, 232, 240, 0.32);
+}
+
+.investment-shell .plan-icon.diamond {
+  color: #082F49;
+  background: linear-gradient(145deg, #BAE6FD, #7DD3FC);
+  border: 1px solid rgba(186, 230, 253, 0.5);
+}
+
+.investment-shell .plan-icon.platinum {
+  color: #3B1A42;
+  background: linear-gradient(145deg, #F5D0FE, #E9A8F0);
+  border: 1px solid rgba(245, 208, 254, 0.5);
+}
+
+:root[data-theme='light'] .investment-shell .app-page-header__actions .profile-dot {
+  color: #064E3B !important;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0) !important;
+  border-color: rgba(4, 120, 87, 0.28) !important;
+}
+
 .history-nav a,
 .history-nav a.active {
   text-decoration: none;

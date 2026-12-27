@@ -35,7 +35,7 @@ function PlanCard({ plan, onInvest }) {
   const Icon = plan.icon
   return (
     <motion.article className={`plan-card plan-${plan.tone}`} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} whileHover={{ y: -4 }}>
-      <div className="plan-card-top"><span className="plan-icon"><Icon size={19} /></span><span className="plan-badge">{plan.badge}</span></div>
+      <div className="plan-card-top"><span className={`plan-icon ${plan.tone}`}><Icon size={19} /></span>{plan.badge && <span className="plan-badge">{plan.badge}</span>}</div>
       <h3>{plan.name} <span>plan</span></h3><p className="plan-description">{plan.description}</p>
       <div className="plan-range"><span>Investment range</span><strong>{formatInvestmentRange(plan.min, plan.max, plan.maximumExclusive)}</strong></div>
       <div className="plan-facts"><div><span>Duration</span><strong>{plan.duration} days</strong></div><div><span>Net profit</span><strong className="plan-profit">{plan.totalLabel}</strong></div><div><span>Maturity payout</span><strong>{plan.payoutLabel}</strong></div></div>

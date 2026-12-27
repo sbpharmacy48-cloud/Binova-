@@ -296,6 +296,20 @@
   box-shadow: 0 5px 14px rgba(24, 59, 43, 0.08), inset 0 1px rgba(255, 255, 255, 0.85);
 }
 
+:root[data-theme='light'] .dashboard-shell .quick-action .action-icon.gold {
+  color: #064E3B;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0);
+  border-color: rgba(4, 120, 87, 0.24);
+  box-shadow: 0 5px 14px rgba(24, 59, 43, 0.12), inset 0 1px rgba(255, 255, 255, 0.75);
+}
+
+:root[data-theme='light'] .dashboard-shell .referral-card .referral-icon {
+  color: #06251A;
+  background: linear-gradient(145deg, #D1FAE5, #A7F3D0);
+  border-color: rgba(4, 120, 87, 0.24);
+  box-shadow: 0 5px 14px rgba(24, 59, 43, 0.12), inset 0 1px rgba(255, 255, 255, 0.75);
+}
+
 :root[data-theme='light'] .dashboard-shell .market-unavailable > svg {
   color: var(--color-jade-700);
 }
